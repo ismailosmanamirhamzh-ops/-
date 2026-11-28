@@ -5,7 +5,7 @@
   "description": "اطلب خدمات التصوير والتسويق الرقمي والتصميم والمونتاج والمواقع الإلكترونية للمطاعم والعلامات التجارية، مع استشارة مجانية.",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "/app/?source=app",
+  "start_url": "/app/store/?source=app",
   "scope": "/app/",
   "display": "standalone",
   "orientation": "portrait",
