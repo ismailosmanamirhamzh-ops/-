@@ -54,6 +54,14 @@
   document.body.appendChild(nav);
   function mark() { var h = location.hash; [].forEach.call(nav.children, function (a, i) { var on = items[i][3](h); a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); }
   mark();
+  /* لو تبدّلت اللغة داخل الصفحة (زر EN في المتجر) نحدّث نصوص الشريط والتذييل */
+  var LB = [['المتجر', 'Store'], ['الأقسام', 'Categories'], ['السلة', 'Cart'], ['حسابي', 'Account']];
+  function relabel() {
+    var e = document.documentElement.lang === 'en';
+    [].forEach.call(nav.children, function (a, i) { var t = a.querySelector('span'); if (t && LB[i]) t.textContent = LB[i][e ? 1 : 0]; });
+    var d = document.querySelector('.devc'); if (d) d.innerHTML = (e ? 'Designed &amp; developed by ' : 'تصميم وتطوير ') + '<b style="color:#f2b45a;font-weight:800">' + (e ? 'Ismueil Osman' : 'إسماعيل عثمان') + '</b> © ' + new Date().getFullYear();
+  }
+  try { new MutationObserver(relabel).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); } catch (x) {}
   /* عدد الطلبات الجارية على أيقونة «طلباتي» */
   function bdg(a, n) { var b = a.querySelector('.bd'); if (n) { if (!b) { b = document.createElement('i'); b.className = 'bd'; a.appendChild(b); } b.textContent = n > 9 ? '9+' : n; } else if (b) b.remove(); }
   function badge() { try { bdg(nav.children[2], Object.keys(JSON.parse(ls('cart') || '{}')).length); bdg(nav.children[3], JSON.parse(ls('myOrders') || '[]').filter(function (o) { return o.st === 'جديد' || o.st === 'قيد التنفيذ'; }).length); } catch (e) {} }
