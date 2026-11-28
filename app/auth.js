@@ -13,7 +13,7 @@
   function cur() { var o = get(); return o && o.t && o.e && (!o.x || o.x > Date.now()) ? o : null; }
 
   var css = '' +
-  '.iaB{display:inline-flex;align-items:center;gap:.45rem;font:800 .8rem Tajawal,sans-serif;color:#160f05;background:linear-gradient(135deg,#ffe8b8,#f2b45a 55%,#d6912f);border:0;border-radius:999px;padding:.5rem .9rem;cursor:pointer;white-space:nowrap;box-shadow:0 8px 22px -10px rgba(242,180,90,.8)}' +
+  '.iaB{display:inline-flex;align-items:center;gap:.45rem;min-height:2.5rem;font:800 .8rem Tajawal,sans-serif;color:#160f05;background:linear-gradient(135deg,#ffe8b8,#f2b45a 55%,#d6912f);border:0;border-radius:999px;padding:.5rem .9rem;cursor:pointer;white-space:nowrap;box-shadow:0 8px 22px -10px rgba(242,180,90,.8)}' +
   '.iaB svg{width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}' +
   '.iaB.in{background:rgba(242,180,90,.1);color:#ffe2a8;border:1px solid rgba(242,180,90,.4);box-shadow:none;padding:.32rem .75rem .32rem .38rem}' +
   'html[dir=rtl] .iaB.in{padding:.32rem .38rem .32rem .75rem}' +

@@ -91,7 +91,7 @@
       function(){var c=[{t:T('أرسلها لإسماعيل على واتساب','Send to Ismueil on WhatsApp'),href:waLink(sum),wa:true}];if(link)c.push(link);c.push({t:T('ابدأ من جديد','Start over'),go:fit1},{t:T('القائمة الرئيسية','Main menu'),go:back,silent:true});chips(c)});
   }
   function cost(){
-    bot(T('عنده <b>متجر خدمات</b> بأسعار ثابتة تبدأ من 9 ريال: تصميم شعار من 49، وتوثيق خرائط Google من 29، وحملة إعلانية من 199، وإدارة حسابات من 349 شهريًا.<br>أما المواقع والمنصات والتصوير الكبير، فيحدد السعر بعد ما يفهم مشروعك، والاستفسار بدون أي التزام.','He has a <b>services store</b> with fixed prices from 9 SAR: logo design from 49, Google Maps listing from 29, an ad campaign from 199, and social media management from 349 a month.<br>Websites, platforms and bigger shoots are quoted after he understands your project, with no commitment.'),
+    bot(T('عنده <b>متجر خدمات</b> بأسعار ثابتة تبدأ من 9 ريال: تصميم شعار من 49، وتوثيق خرائط Google من 29، وحملة إعلانية من 259، وإدارة حسابات من 349 شهريًا.<br>أما المواقع والمنصات والتصوير الكبير، فيحدد السعر بعد ما يفهم مشروعك، والاستفسار بدون أي التزام.','He has a <b>services store</b> with fixed prices from 9 SAR: logo design from 49, Google Maps listing from 29, an ad campaign from 259, and social media management from 349 a month.<br>Websites, platforms and bigger shoots are quoted after he understands your project, with no commitment.'),
       function(){chips([{t:T('افتح المتجر','Open the store'),href:'/app/store/'},{t:T('ساعدني أحدد احتياجي','Help me figure out what I need'),go:fit1},{t:T('اسأله عن السعر على واتساب','Ask him for a price on WhatsApp'),href:waLink(T('السلام عليكم إسماعيل، أبي أعرف تكلفة مشروع','Hi Ismueil, I\'d like a quote for a project')),wa:true}])});
   }
   function work(){
