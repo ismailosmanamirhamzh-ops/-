@@ -14,6 +14,7 @@
 
   var css = '' +
   '.iaB{display:inline-flex;align-items:center;gap:.45rem;min-height:2.5rem;font:800 .8rem Tajawal,sans-serif;color:#160f05;background:linear-gradient(135deg,#ffe8b8,#f2b45a 55%,#d6912f);border:0;border-radius:999px;padding:.5rem .9rem;cursor:pointer;white-space:nowrap;box-shadow:0 8px 22px -10px rgba(242,180,90,.8)}' +
+  '.iaMo{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;margin:1.1rem 0 .5rem;padding-bottom:.35rem;border-bottom:1px solid rgba(255,255,255,.08)}.iaMo b{font:800 .95rem Cairo,sans-serif;color:#ffe2a8}.iaMo span{font:700 .78rem Tajawal,sans-serif;color:#a9afbf}' +
   '.iaB svg{width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}' +
   '.iaB.in{background:rgba(242,180,90,.1);color:#ffe2a8;border:1px solid rgba(242,180,90,.4);box-shadow:none;padding:.32rem .75rem .32rem .38rem}' +
   'html[dir=rtl] .iaB.in{padding:.32rem .38rem .32rem .75rem}' +
@@ -244,9 +245,23 @@
       my.sort(function (a, b) { return b.d - a.d; }); localStorage.setItem('myOrders', JSON.stringify(my.slice(0, 30)));
     } catch (e) {}
   }
+  function grouped(L) {
+    var now = new Date(), cm = now.getFullYear() * 12 + now.getMonth(), G = [], idx = {};
+    L.forEach(function (o) {
+      var d = o.t ? new Date(o.t) : null, k = d ? d.getFullYear() * 12 + d.getMonth() : -1;
+      if (!(k in idx)) { idx[k] = { k: k, d: d, a: [] }; G.push(idx[k]); }
+      idx[k].a.push(o);
+    });
+    return G.map(function (g) {
+      var ttl = g.k < 0 ? T('أقدم', 'Earlier') : g.k === cm ? T('هذا الشهر', 'This month') : g.k === cm - 1 ? T('الشهر الماضي', 'Last month') : g.d.toLocaleDateString(en() ? 'en-GB' : 'ar-SA-u-ca-gregory', { month: 'long', year: 'numeric' });
+      var sum = g.a.reduce(function (n, o) { var v = parseFloat(String(o.total || '').replace(/,/g, '')); return n + (isFinite(v) && o.st !== 'ملغي' ? v : 0); }, 0);
+      var cnt = g.a.length, c = en() ? cnt + (cnt === 1 ? ' order' : ' orders') : (cnt === 1 ? 'طلب واحد' : cnt === 2 ? 'طلبان' : cnt + (cnt < 11 ? ' طلبات' : ' طلب'));
+      return '<div class="iaMo"><b>' + ttl + '</b><span>' + c + (sum ? ' · ' + sum.toLocaleString('en-US') + ' ' + T('ر.س', 'SAR') : '') + '</span></div>' + g.a.map(orderCard).join('');
+    }).join('');
+  }
   function orderCard(o) {
     var S = { 'جديد': [1, '', T('استلمنا طلبك', 'Received')], 'قيد التنفيذ': [2, 'p', T('قيد التنفيذ', 'In progress')], 'تم التسليم': [3, 'd', T('تم التسليم', 'Delivered')], 'ملغي': [0, 'x', T('ملغي', 'Cancelled')] }[o.st] || [1, '', esc(o.st)];
-    var no = String(o.id).slice(0, 6).toUpperCase(), dt = o.t ? new Date(o.t).toLocaleDateString(en() ? 'en-GB' : 'ar-SA', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+    var no = String(o.id).slice(0, 6).toUpperCase(), dt = o.t ? new Date(o.t).toLocaleDateString(en() ? 'en-GB' : 'ar-SA-u-ca-gregory', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
     var steps = [T('استلمنا', 'Received'), T('قيد التنفيذ', 'In progress'), T('تم التسليم', 'Delivered')], tl = '', tx = '';
     if (S[0]) { for (var k = 1; k <= 3; k++) { tl += (k > 1 ? '<s class="' + (S[0] >= k ? 'on' : '') + '"></s>' : '') + '<i class="' + (S[0] >= k ? 'on' : '') + '">' + (S[0] > k || (S[0] === 3 && k === 3) ? '✓' : k) + '</i>'; tx += '<span class="' + (S[0] >= k ? 'on' : '') + '">' + steps[k - 1] + '</span>'; } }
     var wa = 'https://wa.me/966574395924?text=' + encodeURIComponent((en() ? 'Hi, about my order #' : 'السلام عليكم، بخصوص طلبي رقم ') + no);
@@ -278,7 +293,7 @@
       var L = (j && j.orders) || []; merge(L);
       var act = L.filter(function (x) { return x.st === 'جديد' || x.st === 'قيد التنفيذ'; }).length, dn = L.filter(function (x) { return x.st === 'تم التسليم'; }).length;
       body.innerHTML = '<div class="iaS"><div><b>' + L.length + '</b><span>' + T('كل الطلبات', 'All orders') + '</span></div><div><b>' + act + '</b><span>' + T('جارية', 'Active') + '</span></div><div><b>' + dn + '</b><span>' + T('مسلّمة', 'Delivered') + '</span></div></div>' +
-        (L.length ? '<div class="iaT">' + T('طلباتي', 'My orders') + '</div>' + L.map(orderCard).join('') :
+        (L.length ? '<div class="iaT">' + T('طلباتي', 'My orders') + '</div>' + grouped(L) :
           '<div class="iaEm"><b>' + T('ما عندك طلبات للحين', 'No orders yet') + '</b>' + T('أول ما تطلب، تتابع هنا كل خطوة: استلام الطلب، التنفيذ، والتسليم مع ملفاتك.', 'Once you order, you will follow every step here: received, in progress, and delivery with your files.') + '<br><a class="iaG" style="display:inline-grid;place-items:center;width:auto;padding:0 1.6rem" href="/app/store/">' + T('تصفّح الخدمات', 'Browse services') + '</a></div>');
       var cl = body.querySelector('.iaEm a'); if (cl && location.pathname === '/app/store/') cl.onclick = function (e) { e.preventDefault(); closeD(); };
     }).catch(function () { if (body) body.innerHTML = '<div class="iaEm"><b>' + T('تعذّر تحميل طلباتك', 'Could not load your orders') + '</b>' + msg('net') + '</div>'; });
