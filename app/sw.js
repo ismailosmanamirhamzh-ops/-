@@ -1,9 +1,9 @@
 /*! © 2026 Ismueil Osman (إسماعيل عثمان) — ismueilosman.com. All rights reserved. */
 /* خاص بالتطبيق فقط (/app/): يحفظ الصفحات والصور بعد أول فتح، ويعرض صفحة بديلة لو انقطع النت. ما يأثر على الموقع الرسمي. */
-const V = 'io-app-42';
+const V = 'io-app-43';
 const CORE = ['/app/', '/app/order/', '/app/check/', '/app/prices/', '/app/guide/', '/app/store/', '/app/offline.html', '/app/splash.js?v=1', '/assets/img/app-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== 'io-app-data').map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== 'io-app-43data').map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== 'GET' || u.origin !== location.origin || r.headers.has('range') || /\.(mp4|webm|pdf)$/i.test(u.pathname)) return;
@@ -25,7 +25,7 @@ self.addEventListener('fetch', e => {
 const GS = 'https://script.google.com/macros/s/AKfycbw0Nvt6rPQ2l_KJ5o8XXgzud4ehrnEEkDOWRf7wEuUlxS8MWmKbkWCyTJPrkJMRrzbjmw/exec';
 const MSG = { 'قيد التنفيذ': '🔵 بدأت أشتغل على طلبك', 'تم التسليم': '🟢 طلبك جاهز! افتح «طلباتي» واستلم ملفاتك', 'ملغي': 'طلبك انلغى، كلمني واتساب لو تبغى نرتب موعد ثاني' };
 async function checkOrders() {
-  const c = await caches.open('io-app-data');
+  const c = await caches.open('io-app-43data');
   const m = await c.match('/app/__orders.json'); if (!m) return;
   const list = await m.json(); if (!list.length) return;
   const j = await (await fetch(GS + '?ids=' + list.map(o => o.id).join(','))).json();
