@@ -7,24 +7,26 @@ W='https://wafadah.com/'; U='https://ismueilosman.com/wafadah/'
 def t(tag,ar,en,attr=''): return f'<{tag}{" "+attr if attr else ""} data-en="{E(en)}">{ar}</{tag}>'
 ARCH='<svg viewBox="0 0 120 140" aria-hidden="true"><path d="M20 132V62a40 40 0 0 1 80 0v70" fill="none" stroke="#e3c995" stroke-width="9"/><path d="M38 132V70a22 22 0 0 1 44 0v62z" fill="#c9a66b"/></svg>'
 SECT=[('مطاعم','Restaurants','menu-electronic/'),('كافيهات','Cafés','cafe-menu/'),('عيادات','Clinics','appointment-booking/'),('فنادق وشقق','Hotels & apartments','hotel-system/'),('صالونات','Salons','appointment-booking/'),('متاجر','Stores','online-store/'),('معارض سيارات','Car showrooms','car-dealer-website/'),('أثاث ومطابخ','Furniture & kitchens','furniture-website/'),('مكاتب عقارية','Real estate offices','real-estate-website/')]
-FEAT=[('واجهة ومنيو برابط وباركود','A storefront and menu by link and QR','يفتحها الضيف من جواله بدون تحميل تطبيق، ويشوف الصور والأسعار والتفاصيل.','Guests open it on their phone with no app to install, and see photos, prices and details.'),
+FEAT=[('موقع فخم لنشاطك','A premium website for your business','موقع كامل بتصميم راقٍ يناسب القطاع، من المطعم إلى الفندق والمعرض والمكتب العقاري. جاهز بالقوالب، وصاحبه يعدّل صوره وأسعاره بنفسه.','A complete, refined website designed for the sector, from restaurants to hotels, showrooms and real estate offices. Templates are ready, and owners edit their own photos and prices.'),
+('منيو وخدمات برابط وباركود','Menu and services by link and QR','يفتحها الضيف من جواله بدون تحميل تطبيق، ويشوف الصور والأسعار والتفاصيل.','Guests open it on their phone with no app to install, and see photos, prices and details.'),
 ('طلبات وحجوزات بدون عمولة','Orders and bookings with no commission','الطلب يوصل صاحب النشاط مباشرة، مرتّب على واتساب وفي لوحته.','Orders reach the owner directly, organised on WhatsApp and in the dashboard.'),
 ('كاشير وشاشة مطبخ','Cashier and kitchen screen','من لحظة الطلب إلى التجهيز، والفريق كله يشوف نفس الشي.','From order to preparation, with the whole team seeing the same thing.'),
 ('مخزون وفروع وموظفين','Inventory, branches and staff','وصفات ومشتريات وفروع، وصلاحية لكل موظف.','Recipes, purchases and branches, with permissions for each team member.'),
 ('ولاء وعروض','Loyalty and offers','بطاقة ولاء رقمية، وأكواد خصم، وعروض تشتغل بالوقت.','A digital loyalty card, discount codes and timed offers.'),
 ('دومين خاص بالنشاط','A domain of their own','كل نشاط يقدر يربط اسمه الخاص، فتكون الواجهة باسمه هو.','Every business can connect its own domain, so the storefront carries its own name.')]
 FAQ=[('من هو مؤسس منصة وِفادة؟','Who is the founder of Wafadah?','إسماعيل عثمان، مسوّق ومصمّم ومطوّر مواقع ومنصات من مكة المكرمة، وكاتب رأي في صحيفة الوطن. وهو من صمّم المنصة وطوّرها.','Ismueil Osman, a marketer, designer and website and platform developer from Makkah, and an opinion writer for Al-Watan newspaper. He designed and developed the platform.'),
-('وش هي منصة وِفادة؟','What is Wafadah?','منصة سعودية تعطي الأنشطة التجارية واجهة رقمية فاخرة برابط وباركود، فيها المنيو أو الخدمات، والطلبات والحجوزات، والكاشير والمخزون والولاء.','A Saudi platform that gives businesses a premium digital storefront by link and QR code, with menus or services, orders and bookings, cashier, inventory and loyalty.'),
+('وش هي منصة وِفادة؟','What is Wafadah?','منصة سعودية تعطي الأنشطة التجارية مواقع فخمة برابط وباركود، فيها المنيو أو الخدمات، والطلبات والحجوزات، والكاشير والمخزون والولاء.','A Saudi platform that gives businesses premium websites by link and QR code, with menus or services, orders and bookings, cashier, inventory and loyalty.'),
+('هل وِفادة تسوي مواقع للأنشطة التجارية؟','Does Wafadah make websites for businesses?','نعم. وِفادة تعطي كل نشاط موقعًا فخمًا جاهزًا بتصميم يناسب قطاعه، ويقدر يربطه بدومين خاص باسمه، ويعدّل محتواه بنفسه من لوحة التحكم.','Yes. Wafadah gives every business a ready, premium website designed for its sector. Owners can connect their own domain and edit the content themselves from the dashboard.'),
 ('لمين تناسب وِفادة؟','Who is Wafadah for?','لتسعة قطاعات: المطاعم، والكافيهات، والعيادات، والفنادق والشقق، والصالونات، والمتاجر، ومعارض السيارات، ومعارض الأثاث والمطابخ، والمكاتب العقارية.','Nine sectors: restaurants, cafés, clinics, hotels and apartments, salons, stores, car showrooms, furniture and kitchen showrooms, and real estate offices.'),
 ('كيف أجرّب المنصة؟','How can I try it?','ادخل wafadah.com وأنشئ واجهتك، والتجربة المجانية 14 يوم بدون بطاقة بنكية.','Go to wafadah.com and create your storefront. The free trial is 14 days with no bank card.')]
 P='https://ismueilosman.com/#person'
 LD={"@context":"https://schema.org","@graph":[
  {"@type":"WebPage","@id":U+"#page","url":U,"name":"إسماعيل عثمان مؤسس منصة وِفادة","description":"قصة منصة وِفادة السعودية ومؤسسها إسماعيل عثمان.","inLanguage":"ar","isPartOf":{"@id":"https://ismueilosman.com/#website"},"about":[{"@id":W+"#org"},{"@id":P}],"author":{"@id":P},"primaryImageOfPage":{"@type":"ImageObject","url":"https://ismueilosman.com/assets/img/wafadah-og.jpg","width":1200,"height":630},"datePublished":"2026-12-23","dateModified":"2026-12-23"},
- {"@type":"Organization","@id":W+"#org","name":"وِفادة","alternateName":["وفادة","منصة وفادة","Wafadah"],"url":W,"description":"منصة سعودية لواجهات الأنشطة التجارية: منيو وخدمات وطلبات وحجوزات وكاشير برابط وباركود.","foundingDate":"2026-12","foundingLocation":{"@type":"Place","name":"مكة المكرمة، المملكة العربية السعودية"},"areaServed":{"@type":"Country","name":"المملكة العربية السعودية"},"founder":{"@id":P}},
+ {"@type":"Organization","@id":W+"#org","name":"وِفادة","alternateName":["وفادة","منصة وفادة","Wafadah"],"url":W,"description":"منصة سعودية للمواقع والواجهات الفخمة للأنشطة التجارية: منيو وخدمات وطلبات وحجوزات وكاشير برابط وباركود.","foundingDate":"2026-12","foundingLocation":{"@type":"Place","name":"مكة المكرمة، المملكة العربية السعودية"},"areaServed":{"@type":"Country","name":"المملكة العربية السعودية"},"founder":{"@id":P}},
  {"@type":"Person","@id":P,"name":"إسماعيل عثمان","alternateName":"Ismueil Osman","url":"https://ismueilosman.com/","image":"https://ismueilosman.com/assets/press/ismueil-osman-portrait.jpg","jobTitle":["مؤسس منصة وِفادة","مسوّق رقمي","مصمّم","مطوّر مواقع وتطبيقات ومنصات"],"sameAs":["https://www.wikidata.org/wiki/Q141726559","https://www.linkedin.com/in/ismueil","https://x.com/ismueil","https://www.instagram.com/ismueil"]},
  {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"إسماعيل عثمان","item":"https://ismueilosman.com/"},{"@type":"ListItem","position":2,"name":"تطوير المواقع والمنصات","item":"https://ismueilosman.com/web-development/"},{"@type":"ListItem","position":3,"name":"منصة وِفادة","item":U}]},
  {"@type":"FAQPage","@id":U+"#faq","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,_,a,_ in FAQ]}]}
-CSS='''@font-face{font-family:CairoW;src:url(/assets/fonts/cairo-wafadah.woff2?v=1) format("woff2");font-weight:400 900;font-display:swap}
+CSS='''@font-face{font-family:CairoW;src:url(/assets/fonts/cairo-wafadah.woff2?v=2) format("woff2");font-weight:400 900;font-display:swap}
 :root{--e0:#061a14;--e1:#0a271e;--e2:#0f3d30;--g:#c9a66b;--g2:#ecd6a6;--iv:#f7f1e4;--tx:#eef3ef;--mu:#b4c6bd;--ln:rgba(227,201,149,.2)}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font:400 1.05rem/1.9 CairoW,Tahoma,Arial,sans-serif;background:var(--e0);color:var(--tx);overflow-x:hidden;-webkit-font-smoothing:antialiased}
@@ -71,13 +73,13 @@ h1{font-size:clamp(2.3rem,5vw,3.9rem);margin:1rem 0 1.1rem}h1 span{display:block
 JS='''(function(){var d=document,h=d.documentElement,b=d.getElementById("lg"),n=[].slice.call(d.querySelectorAll("[data-en]")),T=d.title;n.forEach(function(e){e._a=e.innerHTML});
 b.addEventListener("click",function(){var en=h.lang!=="en";h.lang=en?"en":"ar";h.dir=en?"ltr":"rtl";n.forEach(function(e){if(en)e.textContent=e.getAttribute("data-en");else e.innerHTML=e._a});b.textContent=en?"العربية":"English";b.lang=en?"ar":"en";d.title=en?"Ismueil Osman, founder of Wafadah":T})})();'''
 CL=re.search(r'<script>\(function\(c,l,a,r,i,t,y\).*?</script>',open(ROOT+'/media/index.html',encoding='utf8').read(),re.S).group(0)
-desc='إسماعيل عثمان مؤسس منصة وِفادة السعودية: واجهات رقمية فاخرة برابط وباركود لتسعة قطاعات، بطلبات وحجوزات بدون عمولة. اقرأ قصة المنصة من مكة المكرمة.'
+desc='إسماعيل عثمان مؤسس منصة وِفادة السعودية: مواقع فخمة ومنيو إلكتروني للأنشطة التجارية في تسعة قطاعات، بطلبات وحجوزات بدون عمولة. اقرأ قصة المنصة من مكة.'
 body=f'''<header class="hd"><div class="w"><a class="br" href="/">إسماعيل <b>عثمان</b></a><nav class="nv" aria-label="التنقل">{t('a','تطوير المواقع','Web development','class="hm" href="/web-development/"')}{t('a','أعمالي','My work','class="hm" href="/work/"')}<button type="button" id="lg" lang="en">English</button></nav></div></header>
 <main>
 <section class="hr"><div class="w"><div>
 <div class="lg">{ARCH}{t('span','منصة وِفادة','Wafadah platform')}</div>
 <h1>{t('b','إسماعيل عثمان','Ismueil Osman')}{t('span','مؤسس منصة وِفادة','Founder of Wafadah')}</h1>
-{t('p','منصة سعودية وُلدت في مكة المكرمة، تعطي كل نشاط تجاري واجهة رقمية تستقبل ضيوفه بفخامة: برابط واحد وباركود، وبدون عمولة على الطلبات.','A Saudi platform born in Makkah. It gives every business a digital storefront that welcomes guests in style: one link, one QR code and no commission on orders.','class="ld"')}
+{t('p','منصة سعودية وُلدت في مكة المكرمة، تعطي كل نشاط تجاري موقعًا فخمًا يليق بضيوفه: جاهز برابط وباركود ودومين باسمه، وبدون عمولة على الطلبات.','A Saudi platform born in Makkah. It gives every business a premium website worthy of its guests: ready with a link, a QR code and its own domain, and no commission on orders.','class="ld"')}
 <div class="bt">{t('a','زُر منصة وِفادة','Visit Wafadah',f'class="b p" href="{W}" target="_blank" rel="noopener"')}{t('a','اقرأ القصة','Read the story','class="b" href="#story"')}</div>
 </div><div class="sh"><div class="fr"><i>wafadah.com</i><img src="/assets/img/wafadah-home.webp" srcset="/assets/img/wafadah-home-800.webp 800w, /assets/img/wafadah-home.webp 1200w" sizes="(max-width:860px) 92vw, 560px" width="1200" height="750" alt="الصفحة الرئيسية لمنصة وِفادة: واجهة نشاطك بفخامة تليق بضيوفك" fetchpriority="high"></div><img class="ph" src="/assets/img/wafadah-phone.webp" width="330" height="679" alt="مثال لمنيو مطعم على الجوال من منصة وِفادة"></div></div></section>
 <section class="nm" aria-label="وِفادة بالأرقام"><div class="w"><dl><div>{t('dt','قطاعات تجارية','business sectors')}<dd>9</dd></div><div>{t('dt','نوع نشاط بقالب جاهز','activity types with templates')}<dd>34</dd></div><div>{t('dt','لغات للواجهة','storefront languages')}<dd>7</dd></div><div>{t('dt','عمولة على الطلبات','commission on orders')}<dd>0%</dd></div></dl></div></section>
@@ -109,7 +111,7 @@ html=f'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>إسماعيل عثمان مؤسس منصة وِفادة | قصة المنصة السعودية</title>
+<title>إسماعيل عثمان مؤسس منصة وِفادة | مواقع فخمة للأنشطة التجارية</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{U}">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -120,7 +122,7 @@ html=f'''<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f3d30">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=2">
-<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/cairo-wafadah.woff2?v=1" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/cairo-wafadah.woff2?v=2" crossorigin>
 <style>{CSS}</style>
 <script type="application/ld+json">{json.dumps(LD,ensure_ascii=False,separators=(',',':'))}</script>
 </head>
