@@ -50,13 +50,13 @@ SVC_EN = [('/logo-design/', 'Logo design'), ('/google-maps/', 'Google Maps listi
 def footer(en):
     if en:
         svc = ''.join(f'<li><a href="{u}">{n}</a></li>' for u, n in SVC_EN)
-        more = [('/work/', 'My work'), ('/consultation/', 'Free consultation'), ('/media/', 'In the media'), ('/press/', 'Press photos'), ('/assets/ismueil-osman-profile-en.pdf?v=5', 'Profile (PDF)'), ('https://www.alwatan.com.sa/author/15812', 'Al-Watan columns')]
+        more = [('/work/', 'My work'), ('/consultation/', 'Free consultation'), ('/media/', 'In the media'), ('/press/', 'Press photos'), ('/assets/ismueil-osman-profile-en.pdf?v=6', 'Profile (PDF)'), ('https://www.alwatan.com.sa/author/%D8%A5%D8%B3%D9%85%D8%A7%D8%B9%D9%8A%D9%84-%D8%B9%D8%AB%D9%85%D8%A7%D9%86', 'Al-Watan columns')]
         mr = ''.join(f'<li><a href="{u}"{" target=\"_blank\" rel=\"noopener\"" if u.startswith("http") or u.endswith("5") else ""}>{n}</a></li>' for u, n in more)
         return (f'<footer class="lx-ft"><div class="w"><div class="ab"><a class="lx-br" href="/">{LOGO}<span>Ismueil <b>Osman</b></span></a><p>Photographer, digital marketer, designer and web developer in Saudi Arabia.</p></div>'
                 f'<div><h4>Services</h4><ul>{svc}</ul></div><div><h4>More</h4><ul>{mr}</ul></div>'
                 f'<div class="cp"><span>© 2026 Ismueil Osman. All rights reserved.</span><b>ISMUEILOSMAN.COM</b></div></div></footer>')
     svc = ''.join(f'<li><a href="{u}">{n}</a></li>' for u, n in SVC_AR)
-    more = [('/work/', 'أعمالي'), ('/consultation/', 'استشارة مجانية'), ('/media/', 'في الإعلام'), ('/press/', 'صور للصحافة'), ('/assets/ismueil-osman-profile.pdf?v=5', 'البروفايل (PDF)'), ('https://www.alwatan.com.sa/author/15812', 'كتاباتي في صحيفة الوطن')]
+    more = [('/work/', 'أعمالي'), ('/consultation/', 'استشارة مجانية'), ('/media/', 'في الإعلام'), ('/press/', 'صور للصحافة'), ('/assets/ismueil-osman-profile.pdf?v=6', 'البروفايل (PDF)'), ('https://www.alwatan.com.sa/author/%D8%A5%D8%B3%D9%85%D8%A7%D8%B9%D9%8A%D9%84-%D8%B9%D8%AB%D9%85%D8%A7%D9%86', 'كتاباتي في صحيفة الوطن')]
     mr = ''.join(f'<li><a href="{u}"{" target=\"_blank\" rel=\"noopener\"" if u.startswith("http") or u.endswith("5") else ""}>{n}</a></li>' for u, n in more)
     return (f'<footer class="lx-ft"><div class="w"><div class="ab"><a class="lx-br" href="/">{LOGO}<span>إسماعيل <b>عثمان</b></span></a><p>مصوّر ومسوّق رقمي ومصمّم ومطوّر مواقع في السعودية. أخدم مكة وجدة والرياض، وكل المملكة أونلاين.</p></div>'
             f'<div><h4>الخدمات</h4><ul>{svc}</ul></div><div><h4>المزيد</h4><ul>{mr}</ul></div>'
