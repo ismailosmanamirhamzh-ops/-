@@ -97,7 +97,7 @@ PAGES = {
   'video': ('شاهد: ٣ أخطاء في خرائط Google تخسّر مطعمك عملاءه', 'Watch: 3 Google Maps mistakes that cost your restaurant customers',
             'دقيقة واحدة أشرح فيها الثلاثة أشياء اللي تخلي العميل يختارك من الخريطة: الصور، والرد على التقييمات، والمعلومات الصحيحة.',
             'One minute on the three things that make customers pick you on the map: photos, replying to reviews and accurate information.'),
-  'gal': [('/assets/app/store/gbp-photos.webp', 'صور ملف الخرائط', 'Maps profile photos'), ('/assets/img/nakhat-branch.webp', 'فرع مطعم', 'Restaurant branch'), ('/assets/app/store/ba-after.webp', 'ملف بعد التحسين', 'Profile after optimisation')],
+  'gal': [('/assets/img/work-mandi-43.webp', 'صور ملف الخرائط', 'Maps profile photos'), ('/assets/img/nakhat-branch.webp', 'فرع مطعم', 'Restaurant branch'), ('/assets/img/work-nakhat-box.webp', 'صور المنتجات والتغليف', 'Product and packaging photos')],
   'pk': [('إضافة النشاط', 'Add your business', 'إضافة نشاطك على الخرائط بالبيانات الأساسية', 'Your business added to Maps with the essential details'),
          ('إضافة + توثيق', 'Add + verify', 'إضافة النشاط مع متابعة التوثيق لين يتفعّل', 'Listing plus verification support until it is active'),
          ('باقة الخرائط الكاملة', 'Complete Maps package', 'ملف موثّق + 20 صورة احترافية + كود QR للتقييمات', 'Verified profile + 20 professional photos + a QR code for reviews'),
