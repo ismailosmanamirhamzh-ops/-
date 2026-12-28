@@ -63,6 +63,7 @@
       {t:T('مصمم جرافيك','Graphic design'),href:'/graphic-design/'},
       {t:T('مصور فوتوغرافي','Photographer'),href:'/photographer/'},
       {t:T('تصوير المطاعم والمنتجات','Restaurant photography'),href:'/restaurant-photography/'},
+      {t:T('التسويق الإلكتروني','Digital marketing'),href:'/digital-marketing/'},
       {t:T('الإعلانات','Ad campaigns'),href:'/ad-campaigns/'},
       {t:T('إدارة الحسابات','Social media'),href:'/social-media-management/'},
       {t:T('القائمة الرئيسية','Main menu'),go:back,silent:true}
