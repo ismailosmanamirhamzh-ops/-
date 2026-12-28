@@ -58,6 +58,7 @@
       {t:T('تطوير المواقع والمنصات','Websites & platforms'),href:'/web-development/'},
       {t:T('تصميم شعار','Logo design'),href:'/logo-design/'},
       {t:T('خرائط Google','Google Maps'),href:'/google-maps/'},
+      {t:T('موشن جرافيك','Motion graphics'),href:'/motion-graphics/'},
       {t:T('تصوير المطاعم والمنتجات','Restaurant photography'),href:'/restaurant-photography/'},
       {t:T('الإعلانات','Ad campaigns'),href:'/ad-campaigns/'},
       {t:T('إدارة الحسابات','Social media'),href:'/social-media-management/'},
