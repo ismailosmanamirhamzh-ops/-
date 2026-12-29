@@ -43,7 +43,11 @@ a.btn.b1[href*="wa.me"],a.st[href*="wa.me"]{background:linear-gradient(100deg,#0
 .pk a.btn.go[href]:not(#z){background:var(--btn)!important;color:rgb(var(--on))!important;border-color:transparent!important;box-shadow:0 14px 30px -18px rgba(var(--ac),.9)!important}
 .pk .tag{background:var(--btn)!important;color:rgb(var(--on))!important}
 /* الاستشارة أزرق */
-a.btn[href*="consultation"],.osx a[href*="consultation"],.osx a[href="#contact"]{background:linear-gradient(100deg,#2c5ce4,#1a78bd)!important;border-color:transparent!important;color:#fff!important}
+a.btn[href*="consultation"],.osx a[href*="consultation"],.mnav-cta[href*="consultation"],.lx a.b[href*="consultation"]{background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.28) 46%,rgba(255,255,255,.72) 50%,rgba(255,255,255,.28) 54%,transparent 62%) var(--cx) 0/220% 100% no-repeat,linear-gradient(100deg,#1f5cf0,#6a35e6 34%,#a22fd0 52%,#2a62ee 78%,#0a7dbb) var(--cy) 0/220% 100%!important;border:1px solid rgba(190,220,255,.6)!important;color:#fff!important;text-shadow:0 1px 6px rgba(10,10,60,.45);box-shadow:0 0 0 4px rgba(96,130,255,.16),0 14px 40px -10px rgba(98,84,255,.95),inset 0 1px 0 rgba(255,255,255,.45)!important;animation:cslx 4.6s cubic-bezier(.45,.05,.3,1) infinite}
+@property --cx{syntax:"<percentage>";inherits:false;initial-value:160%}
+@property --cy{syntax:"<percentage>";inherits:false;initial-value:0%}
+@keyframes cslx{0%{--cx:160%;--cy:0%}45%{--cx:-60%;--cy:60%}55%{--cx:-60%;--cy:75%}100%{--cx:-60%;--cy:0%}}
+@media(prefers-reduced-motion:reduce){a.btn[href*="consultation"],.osx a[href*="consultation"],.mnav-cta[href*="consultation"]{animation:none;--cx:-60%;--cy:20%}}
 :where(.osx-r li:nth-child(1)){--ac:242,180,90;--al:255,226,168}
 :where(.osx-r li:nth-child(2)){--ac:172,126,255;--al:240,176,255}
 :where(.osx-r li:nth-child(3)){--ac:52,206,168;--al:170,246,206}
