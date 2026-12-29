@@ -3,31 +3,32 @@
   © 2026 Ismueil Osman (إسماعيل عثمان) — ismueilosman.com
   All rights reserved. جميع الحقوق محفوظة لإسماعيل عثمان.
 -->
-<html lang="ar" dir="rtl">
+<html data-ac="gold" lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://*.clarity.ms; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; object-src 'none'; base-uri 'self'">
 <meta name="author" content="إسماعيل عثمان">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>التسويق اللي تستمتع فيه | إسماعيل عثمان</title>
+<link rel="stylesheet" href="/css/theme.css?v=1">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/thmanyahsans-Regular.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/assets/fonts/thmanyahsans-Black.woff2" crossorigin><style>/* خط ثمانية © ثمانية للنشر والتوزيع، بإذنهم */@font-face{font-family:thmanyahsans;font-weight:300;font-display:swap;src:url(/assets/fonts/thmanyahsans-Light.woff2) format('woff2')}@font-face{font-family:thmanyahsans;font-weight:400;font-display:swap;src:url(/assets/fonts/thmanyahsans-Regular.woff2) format('woff2')}@font-face{font-family:thmanyahsans;font-weight:500 600;font-display:swap;src:url(/assets/fonts/thmanyahsans-Medium.woff2) format('woff2')}@font-face{font-family:thmanyahsans;font-weight:700 800;font-display:swap;src:url(/assets/fonts/thmanyahsans-Bold.woff2) format('woff2')}@font-face{font-family:thmanyahsans;font-weight:900;font-display:swap;src:url(/assets/fonts/thmanyahsans-Black.woff2) format('woff2')}h1,h2,h3{text-wrap:balance}</style>
 <meta name="description" content="صفحة تفاعلية بالموشن جرافيك تشرح رحلة العميل وطبقات التسويق من التصوير والمونتاج إلى الإعلانات والقياس، من إسماعيل عثمان.">
 <link rel="canonical" href="https://ismueilosman.com/marketing-motion/">
 <meta property="og:title" content="التسويق اللي تستمتع فيه | إسماعيل عثمان">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ismueilosman.com/marketing-motion/">
-<meta name="theme-color" content="#07080c">
+<meta name="theme-color" content="#0f0b22">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <style>
 /* Layout idea: dark stage, one gold thread. Hero particles flow into a point, a journey track lights up, a growth machine the visitor assembles. */
 :root{
-  --bg:#07080C;
-  --bg2:#0D0F16;
-  --line:#232632;
-  --ink:#F4F1EA;
-  --mute:#9A9CA8;
-  --gold:#F2B45A;
-  --gold-soft:rgba(242,180,90,.14);
+  --bg:rgb(var(--t07080c));
+  --bg2:rgb(var(--t0d0f16));
+  --line:rgb(var(--t232632));
+  --ink:rgb(var(--tf4f1ea));
+  --mute:rgb(var(--t9a9ca8));
+  --gold:rgb(var(--ac));
+  --gold-soft:rgba(var(--ac),.14);
   --display:thmanyahsans,system-ui,sans-serif;
   --body:thmanyahsans,system-ui,sans-serif;
   color-scheme:dark;
@@ -36,35 +37,35 @@
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.8;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:2px solid rgb(var(--ac));outline-offset:3px;border-radius:6px}
 .wrap{width:min(1080px,100% - 40px);margin-inline:auto}
 section{padding:72px 0}
 h1,h2,h3{font-family:var(--display);line-height:1.35;text-wrap:balance}
 h2{font-size:clamp(26px,5vw,42px);font-weight:800}
-.kicker{display:inline-flex;align-items:center;gap:10px;color:var(--gold);font-weight:600;font-size:14px;margin-bottom:14px}
-.kicker::before{content:"";width:28px;height:2px;background:var(--gold);display:block}
+.kicker{display:inline-flex;align-items:center;gap:10px;color:rgb(var(--ac));font-weight:600;font-size:14px;margin-bottom:14px}
+.kicker::before{content:"";width:28px;height:2px;background:rgb(var(--ac));display:block}
 .lead{color:var(--mute);font-size:17px;max-width:56ch;margin-top:12px}
 
 /* HERO */
 .hero{position:relative;padding:56px 0 48px;min-height:520px;display:flex;align-items:center;overflow:hidden}
 #flow{position:absolute;inset:0;width:100%;height:100%}
 .hero .wrap{position:relative;z-index:2}
-.tag{display:inline-block;border:1px solid var(--line);background:rgba(13,15,22,.7);padding:4px 16px;border-radius:99px;font-size:13px;color:var(--mute);animation:rise .8s .1s both}
-.tag b{color:var(--gold);font-weight:600}
+.tag{display:inline-block;border:1px solid var(--line);background:rgba(var(--t0d0f16),.7);padding:4px 16px;border-radius:99px;font-size:13px;color:var(--mute);animation:rise .8s .1s both}
+.tag b{color:rgb(var(--ac));font-weight:600}
 h1{font-size:clamp(34px,8.2vw,84px);font-weight:900;margin:20px 0 8px;letter-spacing:-.5px}
 h1 .w{display:inline-block;animation:rise .9s both}
 h1 .w:nth-child(1){animation-delay:.2s}
 h1 .w:nth-child(2){animation-delay:.32s}
 h1 .w:nth-child(3){animation-delay:.44s}
 h1 .w:nth-child(4){animation-delay:.56s}
-h1 .gold{color:var(--gold);position:relative}
-h1 .gold::after{content:"";position:absolute;inset-inline:0;bottom:-2px;height:6px;background:var(--gold);transform-origin:right;animation:draw 1s 1s both cubic-bezier(.7,0,.2,1);opacity:.9;border-radius:3px}
+h1 .gold{color:rgb(var(--ac));position:relative}
+h1 .gold::after{content:"";position:absolute;inset-inline:0;bottom:-2px;height:6px;background:rgb(var(--ac));transform-origin:right;animation:draw 1s 1s both cubic-bezier(.7,0,.2,1);opacity:.9;border-radius:3px}
 .hero p.lead{animation:rise .9s .7s both;font-size:clamp(16px,2.6vw,20px)}
 .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;animation:rise .9s .9s both}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border-radius:99px;font-weight:700;text-decoration:none;font-size:16px;border:1px solid var(--gold);transition:transform .25s,background .25s,color .25s}
-.btn.primary{background:var(--gold);color:#1a1205}
-.btn.primary:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(242,180,90,.3)}
-.btn.ghost{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border-radius:99px;font-weight:700;text-decoration:none;font-size:16px;border:1px solid rgb(var(--ac));transition:transform .25s,background .25s,color .25s}
+.btn.primary{background:var(--btn);color:rgb(var(--on))}
+.btn.primary:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(var(--ac),.3)}
+.btn.ghost{color:rgb(var(--ac))}
 .btn.ghost:hover{background:var(--gold-soft)}
 @keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
 @keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
@@ -73,7 +74,7 @@ h1 .gold::after{content:"";position:absolute;inset-inline:0;bottom:-2px;height:6
 .band{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;direction:ltr}
 .track{display:flex;width:max-content;animation:slide 28s linear infinite}
 .track span{font-family:var(--display);font-weight:800;font-size:clamp(20px,4vw,34px);padding:16px 28px;color:var(--mute);white-space:nowrap}
-.track span i{font-style:normal;color:var(--gold);margin-inline-start:56px}
+.track span i{font-style:normal;color:rgb(var(--ac));margin-inline-start:56px}
 @keyframes slide{to{transform:translateX(-50%)}}
 
 /* JOURNEY */
@@ -81,51 +82,51 @@ h1 .gold::after{content:"";position:absolute;inset-inline:0;bottom:-2px;height:6
 .stage-svg{width:100%;height:auto;display:block;overflow:visible}
 .node{cursor:pointer}
 .node circle.base{fill:var(--bg);stroke:var(--line);stroke-width:2;transition:stroke .3s,fill .3s}
-.node.on circle.base{stroke:var(--gold);fill:var(--gold-soft)}
+.node.on circle.base{stroke:rgb(var(--ac));fill:var(--gold-soft)}
 .node text{font-family:var(--body);font-size:15px;fill:var(--mute);text-anchor:middle;font-weight:600;transition:fill .3s}
 .node.on text{fill:var(--ink)}
-.node .pulse{fill:none;stroke:var(--gold);stroke-width:2;opacity:0}
+.node .pulse{fill:none;stroke:rgb(var(--ac));stroke-width:2;opacity:0}
 .node.on .pulse{animation:pulse 1.8s ease-out infinite}
 @keyframes pulse{from{r:26;opacity:.8}to{r:52;opacity:0}}
 .stage-text{margin-top:14px;min-height:96px;padding:0 6px}
-.stage-text h3{font-size:22px;color:var(--gold)}
+.stage-text h3{font-size:22px;color:rgb(var(--ac))}
 .stage-text p{color:var(--mute);max-width:60ch;margin-top:4px}
 
 /* MACHINE */
 .machine{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;margin-top:32px}
-.orbit-box{background:radial-gradient(circle at 50% 50%,rgba(242,180,90,.08),transparent 65%),var(--bg2);border:1px solid var(--line);border-radius:22px;padding:10px}
+.orbit-box{background:radial-gradient(circle at 50% 50%,rgba(var(--ac),.08),transparent 65%),var(--bg2);border:1px solid var(--line);border-radius:22px;padding:10px}
 .orbit-box svg{width:100%;height:auto;display:block}
 .ring{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:3 7;transition:stroke .5s,stroke-width .5s}
-.layer.on .ring{stroke:var(--gold);stroke-dasharray:none;stroke-width:1.5;opacity:.55}
+.layer.on .ring{stroke:rgb(var(--ac));stroke-dasharray:none;stroke-width:1.5;opacity:.55}
 .orb{opacity:0;transition:opacity .5s;transform-origin:200px 200px;animation:spin var(--d) linear infinite}
 .layer.on .orb{opacity:1}
 @keyframes spin{to{transform:rotate(360deg)}}
-.core{fill:var(--gold);transform-origin:200px 200px;animation:breathe 3s ease-in-out infinite}
+.core{fill:rgb(var(--ac));transform-origin:200px 200px;animation:breathe 3s ease-in-out infinite}
 @keyframes breathe{50%{transform:scale(1.08)}}
-.core-text{font-family:var(--display);font-weight:800;font-size:15px;fill:#1a1205;text-anchor:middle}
+.core-text{font-family:var(--display);font-weight:800;font-size:15px;fill:rgb(var(--t1a1205));text-anchor:middle}
 .controls{display:grid;gap:12px}
 .chip{appearance:none;font:inherit;text-align:start;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px 18px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:border-color .3s,background .3s,transform .2s}
-.chip:hover{transform:translateX(-4px);border-color:#3a3e50}
-.chip[aria-pressed="true"]{border-color:var(--gold);background:var(--gold-soft)}
+.chip:hover{transform:translateX(-4px);border-color:rgb(var(--t3a3e50))}
+.chip[aria-pressed="true"]{border-color:rgb(var(--ac));background:var(--gold-soft)}
 .chip .sw{width:44px;height:26px;border-radius:99px;background:var(--line);position:relative;flex:none;transition:background .3s}
 .chip .sw::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:var(--mute);transition:transform .3s,background .3s}
-.chip[aria-pressed="true"] .sw{background:var(--gold)}
-.chip[aria-pressed="true"] .sw::after{background:#1a1205;transform:translateX(-18px)}
+.chip[aria-pressed="true"] .sw{background:rgb(var(--ac))}
+.chip[aria-pressed="true"] .sw::after{background:rgb(var(--t1a1205));transform:translateX(-18px)}
 .chip b{display:block;font-weight:700}
 .chip small{display:block;color:var(--mute);font-size:13px;line-height:1.5}
 .meter{margin-top:6px;padding:14px 18px;border-radius:16px;border:1px dashed var(--line)}
 .bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:10px}
-.bar i{display:block;height:100%;width:50%;background:linear-gradient(90deg,var(--gold),#ffd896);border-radius:9px;transition:width .7s cubic-bezier(.3,1.4,.5,1)}
+.bar i{display:block;height:100%;width:50%;background:linear-gradient(90deg,rgb(var(--ac)),rgb(var(--al)));border-radius:9px;transition:width .7s cubic-bezier(.3,1.4,.5,1)}
 #msg{font-weight:600}
 .note{color:var(--mute);font-size:12.5px;margin-top:8px}
 
 /* SERVICES */
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
 .card{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:24px 20px;position:relative;overflow:hidden;transition:transform .35s,border-color .35s}
-.card::before{content:"";position:absolute;width:140px;height:140px;border-radius:50%;background:var(--gold);opacity:0;filter:blur(60px);top:-70px;inset-inline-start:-40px;transition:opacity .4s}
-.card:hover{transform:translateY(-8px);border-color:var(--gold)}
+.card::before{content:"";position:absolute;width:140px;height:140px;border-radius:50%;background:rgb(var(--ac));opacity:0;filter:blur(60px);top:-70px;inset-inline-start:-40px;transition:opacity .4s}
+.card:hover{transform:translateY(-8px);border-color:rgb(var(--ac))}
 .card:hover::before{opacity:.28}
-.card svg{width:46px;height:46px;stroke:var(--gold);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
+.card svg{width:46px;height:46px;stroke:rgb(var(--ac));fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
 .card:hover svg .mv{animation:wob .9s ease-in-out infinite}
 @keyframes wob{50%{transform:translateY(-3px)}}
 .card h3{font-size:19px}
@@ -179,13 +180,13 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mute);font-si
     <p class="lead">اضغط على أي محطة، أو اترك النقطة الذهبية تمشي بنفسها.</p>
     <div class="journey">
       <svg class="stage-svg" viewBox="0 0 800 150" role="img" aria-label="أربع محطات لرحلة العميل: يشوفك، يهتم، يطلب، يرجع">
-        <line x1="740" y1="70" x2="60" y2="70" stroke="#232632" stroke-width="3" stroke-linecap="round"/>
-        <line id="prog" x1="740" y1="70" x2="740" y2="70" stroke="#F2B45A" stroke-width="3" stroke-linecap="round"/>
+        <line x1="740" y1="70" x2="60" y2="70" stroke="rgb(var(--t232632))" stroke-width="3" stroke-linecap="round"/>
+        <line id="prog" x1="740" y1="70" x2="740" y2="70" stroke="rgb(var(--ac))" stroke-width="3" stroke-linecap="round"/>
         <g class="node" data-i="0" tabindex="0" role="button" aria-label="يشوفك"><circle class="pulse" cx="740" cy="70" r="26"/><circle class="base" cx="740" cy="70" r="26"/><text x="740" y="76" style="font-size:20px">١</text><text x="740" y="124">يشوفك</text></g>
         <g class="node" data-i="1" tabindex="0" role="button" aria-label="يهتم"><circle class="pulse" cx="513" cy="70" r="26"/><circle class="base" cx="513" cy="70" r="26"/><text x="513" y="76" style="font-size:20px">٢</text><text x="513" y="124">يهتم</text></g>
         <g class="node" data-i="2" tabindex="0" role="button" aria-label="يطلب"><circle class="pulse" cx="287" cy="70" r="26"/><circle class="base" cx="287" cy="70" r="26"/><text x="287" y="76" style="font-size:20px">٣</text><text x="287" y="124">يطلب</text></g>
         <g class="node" data-i="3" tabindex="0" role="button" aria-label="يرجع"><circle class="pulse" cx="60" cy="70" r="26"/><circle class="base" cx="60" cy="70" r="26"/><text x="60" y="76" style="font-size:20px">٤</text><text x="60" y="124">يرجع</text></g>
-        <circle id="dot" cx="740" cy="70" r="9" fill="#F2B45A"/>
+        <circle id="dot" cx="740" cy="70" r="9" fill="rgb(var(--ac))"/>
       </svg>
       <div class="stage-text" aria-live="polite">
         <h3 id="st-title"></h3>
@@ -204,13 +205,13 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mute);font-si
       <div class="orbit-box">
         <svg viewBox="0 0 400 400" role="img" aria-label="مدارات تدور حول العلامة، كل مدار يمثل طبقة تسويقية">
           <g class="layer" id="L0"><circle class="ring" cx="200" cy="200" r="72"/>
-            <g class="orb" style="--d:6s"><circle cx="200" cy="128" r="7" fill="#F2B45A"/></g></g>
+            <g class="orb" style="--d:6s"><circle cx="200" cy="128" r="7" fill="rgb(var(--ac))"/></g></g>
           <g class="layer" id="L1"><circle class="ring" cx="200" cy="200" r="108"/>
-            <g class="orb" style="--d:9s;animation-direction:reverse"><circle cx="200" cy="92" r="8" fill="#ffd896"/></g></g>
+            <g class="orb" style="--d:9s;animation-direction:reverse"><circle cx="200" cy="92" r="8" fill="rgb(var(--al))"/></g></g>
           <g class="layer" id="L2"><circle class="ring" cx="200" cy="200" r="144"/>
-            <g class="orb" style="--d:13s"><circle cx="200" cy="56" r="9" fill="#F2B45A"/><circle cx="200" cy="344" r="5" fill="#F2B45A"/></g></g>
+            <g class="orb" style="--d:13s"><circle cx="200" cy="56" r="9" fill="rgb(var(--ac))"/><circle cx="200" cy="344" r="5" fill="rgb(var(--ac))"/></g></g>
           <g class="layer" id="L3"><circle class="ring" cx="200" cy="200" r="180"/>
-            <g class="orb" style="--d:18s;animation-direction:reverse"><circle cx="200" cy="20" r="9" fill="#ffd896"/><circle cx="380" cy="200" r="5" fill="#F2B45A"/></g></g>
+            <g class="orb" style="--d:18s;animation-direction:reverse"><circle cx="200" cy="20" r="9" fill="rgb(var(--al))"/><circle cx="380" cy="200" r="5" fill="rgb(var(--ac))"/></g></g>
           <circle class="core" cx="200" cy="200" r="46"/>
           <text class="core-text" x="200" y="205">علامتك</text>
         </svg>
@@ -360,6 +361,6 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mute);font-si
   refresh();
 })();
 </script>
-<script src="/js/advisor.js?v=8" defer></script>
+<script src="/js/advisor.js?v=c1" defer></script>
 </body>
 </html>
