@@ -5,7 +5,7 @@
   Copying or reusing the design, code, images or text without written permission is prohibited.
   جميع الحقوق محفوظة لإسماعيل عثمان. يُمنع نسخ التصميم أو الكود أو الصور أو النصوص دون إذن كتابي.
 -->
-<html data-ac="red" lang="ar" dir="rtl">
+<html data-ac="gold" lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://*.clarity.ms https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; frame-src https://accounts.google.com; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co https://formspree.io https://script.google.com; upgrade-insecure-requests">
@@ -452,7 +452,7 @@ function hrs(x){var s=x[6][1];if(/month/.test(s))return 720;var m=s.match(/(\d+)
 /* الصورة */
 function srcOf(x){var id=EXT[x[0]]?x[0]:(x[7].img||x[0]);return EXT[id]?'https://images.unsplash.com/'+EXT[id]+'?w=720&h=540&fit=crop&auto=format&q=70':'/assets/app/store/'+id+'.webp'}
 function cover(x,cls){var cv=el('div',cls),art=ART[x[0]];
-  if(art&&art[2]){cv.classList.add('art');var pg=el('div','pg4');art[2].forEach(function(nm){var c=el('span',null,nm);c.style.setProperty('--c',{Instagram:'#e1306c',TikTok:'#25f4ee',Snapchat:'#fffc00',X:'#ffffff'}[nm]||'#ff5c6e');pg.appendChild(c)});cv.appendChild(el('b',null,art[0]));cv.appendChild(pg)}
+  if(art&&art[2]){cv.classList.add('art');var pg=el('div','pg4');art[2].forEach(function(nm){var c=el('span',null,nm);c.style.setProperty('--c',{Instagram:'#e1306c',TikTok:'#25f4ee',Snapchat:'#fffc00',X:'#ffffff'}[nm]||'#f2b45a');pg.appendChild(c)});cv.appendChild(el('b',null,art[0]));cv.appendChild(pg)}
   else if(art){cv.classList.add('art');cv.appendChild(el('b',null,art[0]));cv.appendChild(el('small',null,L(art[1])))}
   else{var im=el('img');im.loading='lazy';im.decoding='async';im.alt='';im.src=srcOf(x);im.width=720;im.height=540;im.onerror=function(){im.remove();cv.classList.add('art');cv.appendChild(el('b',null,CT[x[1]].i))};cv.appendChild(im)}
   return cv}

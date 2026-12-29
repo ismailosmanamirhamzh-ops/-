@@ -1,18 +1,18 @@
 /* نظام ألوان ismueilosman.com © إسماعيل عثمان */
-:root{--on:255,255,255;--t003528:35,29,63;--t010101:7,4,22;--t020208:10,6,26;--t03030a:11,8,28;--t030406:10,7,27;--t04140a:17,13,36;--t050506:11,8,28;--t050507:11,8,29;--t050608:12,8,30;--t050609:12,9,30;--t06070a:13,10,31;--t062b16:28,23,53;--t07070a:14,10,32;--t07080b:14,10,33;--t07080c:15,11,33;--t07080d:15,11,34;--t070a12:17,13,37;--t08090c:15,11,34;--t08090d:16,12,34;--t090a0f:17,13,36;--t0a0b0f:17,13,37;--t0a0b10:18,13,38;--t0a0c12:19,14,39;--t0b0a07:15,11,34;--t0b0b0e:17,13,37;--t0b0b0f:18,13,38;--t0b0c10:18,14,39;--t0b0c11:19,14,39;--t0b0c12:19,15,39;--t0b0d12:19,15,40;--t0c0c0e:18,14,38;--t0c0e16:21,17,43;--t0d0c0a:17,13,37;--t0d0d10:19,15,40;--t0d0e12:20,16,41;--t0d0e13:21,16,42;--t0d0e14:21,16,42;--t0d0f15:22,17,43;--t0d0f16:22,17,44;--t0d1220:26,21,49;--t0e1016:22,18,44;--t0e1017:23,18,45;--t0f0f13:22,17,43;--t0f1014:22,17,44;--t0f1117:23,19,46;--t0f1118:24,19,46;--t0f2417:29,24,54;--t101219:25,20,48;--t10121a:25,20,48;--t111111:22,17,44;--t11131a:26,21,49;--t11131b:26,21,49;--t11141b:26,21,50;--t11141c:27,21,50;--t120c02:16,12,35;--t121216:24,19,47;--t121318:25,20,48;--t121319:26,21,49;--t12141c:27,22,51;--t131314:24,19,47;--t13151d:28,23,52;--t14122e:33,27,59;--t14151b:28,22,52;--t14161f:29,24,54;--t141720:30,24,55;--t141821:30,25,56;--t151517:27,21,50;--t160f05:19,15,40;--t17130c:23,18,45;--t17171c:29,24,54;--t17181e:30,25,56;--t171a25:33,27,60;--t1a1204:21,17,43;--t1a1205:22,17,43;--t1a130a:23,19,46;--t1a1d27:36,30,63;--t1b1710:27,22,51;--t1c2030:40,34,70;--t1d1b18:31,26,57;--t1d1f25:37,30,65;--t1d2030:41,34,70;--t1e2029:39,32,67;--t202124:38,32,66;--t222222:38,32,67;--t232632:45,38,76;--t26221f:39,32,67;--t2a2a30:48,40,80;--t2a2c35:50,42,84;--t2a2d38:51,44,85;--t2a2e3d:53,45,88;--t2b1a06:30,24,55;--t2b2e3a:53,45,87;--t2c303d:54,46,90;--t3a3e50:69,60,111;--t3a3f4d:69,59,110;--t3a3f52:70,61,112;--t4b4540:72,62,115;--t5a5e69:90,94,105;--t5f6577:95,101,119;--t666666:102,102,102;--t6d7285:109,114,133;--t6d7384:109,115,132;--t6f7380:111,115,128;--t7c808b:124,128,139;--t7d8292:125,130,146;--t7d8394:125,131,148;--t8a7f70:138,127,112;--t8a90a0:138,144,160;--t8d909a:141,144,154;--t9a9aa3:154,154,163;--t9a9ca8:154,156,168;--t9aa0ad:154,160,173;--t9aa1b2:154,161,178;--t9ca3af:156,163,175;--ta3a9b8:163,169,184;--ta9acb6:169,172,182;--ta9afbf:169,175,191;--tb3b8c6:179,184,198;--tbcc2d2:188,194,210;--tc7cbd6:199,203,214;--tc9ccd4:201,204,212;--tc9ccd6:201,204,214;--tc9cdd7:201,205,215;--tc9cdd8:201,205,216;--tcfd2da:207,210,218;--tcfd3dd:207,211,221;--td2d6e0:210,214,224;--td3d6df:211,214,223;--td4d6dd:212,214,221;--td5d9e3:213,217,227;--td7dae2:215,218,226;--td9dbe2:217,219,226;--tdddddd:221,221,221;--tdfe2ea:223,226,234;--tdfe3ec:223,227,236;--te3e3e3:227,227,227;--te5e7eb:229,231,235;--te6e8ef:230,232,239;--te7e9ea:231,233,234;--te8e9ee:232,233,238;--te9ebf2:233,235,242;--teceef4:236,238,244;--teef0f5:238,240,245;--tf0ece2:240,236,226;--tf2efe8:242,239,232;--tf4f1ea:244,241,234;--tf6f3ec:246,243,236;--tfaf4ea:250,244,234;}
-:root,[data-ac=red]{--ac:255,96,122;--al:255,186,146;--ad:206,36,84;--btn:linear-gradient(100deg,#d8245c,#d04a24)}
-[data-ac=org]{--ac:255,146,72;--al:255,210,130;--ad:206,84,36;--btn:linear-gradient(100deg,#cf4a20,#b5620f)}
-[data-ac=pur]{--ac:172,126,255;--al:240,176,255;--ad:112,64,232;--btn:linear-gradient(100deg,#6f3fe6,#a83cc8)}
-[data-ac=blu]{--ac:104,158,255;--al:146,222,255;--ad:44,92,226;--btn:linear-gradient(100deg,#2c5ce4,#1a78bd)}
-[data-ac=pnk]{--ac:255,112,176;--al:214,170,255;--ad:190,50,140;--btn:linear-gradient(100deg,#c8327e,#8a4be0)}
-[data-ac=grn]{--ac:52,206,168;--al:170,246,206;--ad:14,132,112;--btn:linear-gradient(100deg,#0b7c66,#13806f)}
+:root{--t003528:35,29,63;--t010101:7,4,22;--t020208:10,6,26;--t03030a:11,8,28;--t030406:10,7,27;--t04140a:17,13,36;--t050506:11,8,28;--t050507:11,8,29;--t050608:12,8,30;--t050609:12,9,30;--t06070a:13,10,31;--t062b16:28,23,53;--t07070a:14,10,32;--t07080b:14,10,33;--t07080c:15,11,33;--t07080d:15,11,34;--t070a12:17,13,37;--t08090c:15,11,34;--t08090d:16,12,34;--t090a0f:17,13,36;--t0a0b0f:17,13,37;--t0a0b10:18,13,38;--t0a0c12:19,14,39;--t0b0a07:15,11,34;--t0b0b0e:17,13,37;--t0b0b0f:18,13,38;--t0b0c10:18,14,39;--t0b0c11:19,14,39;--t0b0c12:19,15,39;--t0b0d12:19,15,40;--t0c0c0e:18,14,38;--t0c0e16:21,17,43;--t0d0c0a:17,13,37;--t0d0d10:19,15,40;--t0d0e12:20,16,41;--t0d0e13:21,16,42;--t0d0e14:21,16,42;--t0d0f15:22,17,43;--t0d0f16:22,17,44;--t0d1220:26,21,49;--t0e1016:22,18,44;--t0e1017:23,18,45;--t0f0f13:22,17,43;--t0f1014:22,17,44;--t0f1117:23,19,46;--t0f1118:24,19,46;--t0f2417:29,24,54;--t101219:25,20,48;--t10121a:25,20,48;--t111111:22,17,44;--t11131a:26,21,49;--t11131b:26,21,49;--t11141b:26,21,50;--t11141c:27,21,50;--t120c02:16,12,35;--t121216:24,19,47;--t121318:25,20,48;--t121319:26,21,49;--t12141c:27,22,51;--t131314:24,19,47;--t13151d:28,23,52;--t14122e:33,27,59;--t14151b:28,22,52;--t14161f:29,24,54;--t141720:30,24,55;--t141821:30,25,56;--t151517:27,21,50;--t160f05:19,15,40;--t17130c:23,18,45;--t17171c:29,24,54;--t17181e:30,25,56;--t171a25:33,27,60;--t1a1204:21,17,43;--t1a1205:22,17,43;--t1a130a:23,19,46;--t1a1d27:36,30,63;--t1b1710:27,22,51;--t1c2030:40,34,70;--t1d1b18:31,26,57;--t1d1f25:37,30,65;--t1d2030:41,34,70;--t1e2029:39,32,67;--t202124:38,32,66;--t222222:38,32,67;--t232632:45,38,76;--t26221f:39,32,67;--t2a2a30:48,40,80;--t2a2c35:50,42,84;--t2a2d38:51,44,85;--t2a2e3d:53,45,88;--t2b1a06:30,24,55;--t2b2e3a:53,45,87;--t2c303d:54,46,90;--t3a3e50:69,60,111;--t3a3f4d:69,59,110;--t3a3f52:70,61,112;--t4b4540:72,62,115;--t5a5e69:90,94,105;--t5f6577:95,101,119;--t666666:102,102,102;--t6d7285:109,114,133;--t6d7384:109,115,132;--t6f7380:111,115,128;--t7c808b:124,128,139;--t7d8292:125,130,146;--t7d8394:125,131,148;--t8a7f70:138,127,112;--t8a90a0:138,144,160;--t8d909a:141,144,154;--t9a9aa3:154,154,163;--t9a9ca8:154,156,168;--t9aa0ad:154,160,173;--t9aa1b2:154,161,178;--t9ca3af:156,163,175;--ta3a9b8:163,169,184;--ta9acb6:169,172,182;--ta9afbf:169,175,191;--tb3b8c6:179,184,198;--tbcc2d2:188,194,210;--tc7cbd6:199,203,214;--tc9ccd4:201,204,212;--tc9ccd6:201,204,214;--tc9cdd7:201,205,215;--tc9cdd8:201,205,216;--tcfd2da:207,210,218;--tcfd3dd:207,211,221;--td2d6e0:210,214,224;--td3d6df:211,214,223;--td4d6dd:212,214,221;--td5d9e3:213,217,227;--td7dae2:215,218,226;--td9dbe2:217,219,226;--tdddddd:221,221,221;--tdfe2ea:223,226,234;--tdfe3ec:223,227,236;--te3e3e3:227,227,227;--te5e7eb:229,231,235;--te6e8ef:230,232,239;--te7e9ea:231,233,234;--te8e9ee:232,233,238;--te9ebf2:233,235,242;--teceef4:236,238,244;--teef0f5:238,240,245;--tf0ece2:240,236,226;--tf2efe8:242,239,232;--tf4f1ea:244,241,234;--tf6f3ec:246,243,236;--tfaf4ea:250,244,234;}
+:root,[data-ac=gold]{--ac:242,180,90;--al:255,226,168;--ad:138,90,28;--btn:linear-gradient(135deg,#ffe2a8,#f2b45a 55%,#d6912f);--on:22,15,5}
+[data-ac=org]{--ac:255,146,72;--al:255,210,130;--ad:206,84,36;--btn:linear-gradient(100deg,#cf4a20,#b5620f);--on:255,255,255}
+[data-ac=pur]{--ac:172,126,255;--al:240,176,255;--ad:112,64,232;--btn:linear-gradient(100deg,#6f3fe6,#a83cc8);--on:255,255,255}
+[data-ac=blu]{--ac:104,158,255;--al:146,222,255;--ad:44,92,226;--btn:linear-gradient(100deg,#2c5ce4,#1a78bd);--on:255,255,255}
+[data-ac=pnk]{--ac:255,112,176;--al:214,170,255;--ad:190,50,140;--btn:linear-gradient(100deg,#c8327e,#8a4be0);--on:255,255,255}
+[data-ac=grn]{--ac:52,206,168;--al:170,246,206;--ad:14,132,112;--btn:linear-gradient(100deg,#0b7c66,#13806f);--on:255,255,255}
 :root{--ink:#0f0b22;--g1c:109,18,64;--g2c:27,47,143;--g3c:74,28,140}
 html{background:#0f0b22}
 html::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(70vmax 60vmax at 100% 0,rgba(var(--g1c),.95),transparent 72%),radial-gradient(70vmax 65vmax at 0 38%,rgba(var(--g2c),.9),transparent 72%),radial-gradient(75vmax 60vmax at 85% 100%,rgba(var(--g3c),.9),transparent 72%)}
 body{background:transparent!important}
 /* كل خدمة بلونها */
 .svx-c:nth-child(1){--ac:104,158,255;--al:146,222,255}
-.svx-c:nth-child(2){--ac:255,96,122;--al:255,186,146}
+.svx-c:nth-child(2){--ac:242,180,90;--al:255,226,168}
 .svx-c:nth-child(3){--ac:255,146,72;--al:255,210,130}
 .svx-c:nth-child(4){--ac:172,126,255;--al:240,176,255}
 .svx-c:nth-child(5){--ac:255,112,176;--al:214,170,255}
@@ -24,7 +24,7 @@ a.btn.b1[href*="wa.me"],a.st[href*="wa.me"]{background:linear-gradient(100deg,#0
 .sv{background:#150f2c!important}
 .osx-wm .osx-w{background:linear-gradient(180deg,#fff 45%,rgb(var(--al)));-webkit-background-clip:text;background-clip:text}
 /* لون كل خدمة، وين ما ظهر رابطها */
-.rel a:is([href*="photographer"],[href*="restaurant-photography"]),.osx-r li:has(a:is([href*="photographer"],[href*="restaurant-photography"])){--ac:255,96,122;--al:255,186,146}
+.rel a:is([href*="photographer"],[href*="restaurant-photography"]),.osx-r li:has(a:is([href*="photographer"],[href*="restaurant-photography"])){--ac:242,180,90;--al:255,226,168}
 .rel a:is([href*="video-editing"],[href*="motion"]),.osx-r li:has(a:is([href*="video-editing"],[href*="motion"])){--ac:255,146,72;--al:255,210,130}
 .rel a:is([href*="design"],[href*="logo"]),.osx-r li:has(a:is([href*="design"],[href*="logo"])){--ac:172,126,255;--al:240,176,255}
 .rel a:is([href*="marketing"],[href*="ad-campaigns"]):not([href*="motion"]),.osx-r li:has(a:is([href*="marketing"],[href*="ad-campaigns"]):not([href*="motion"])){--ac:104,158,255;--al:146,222,255}
@@ -34,17 +34,17 @@ a.btn.b1[href*="wa.me"],a.st[href*="wa.me"]{background:linear-gradient(100deg,#0
 .osx-r li svg{color:rgb(var(--al))!important}
 .rel a{border-color:rgba(var(--ac),.4)!important}.rel a i{background:linear-gradient(135deg,rgb(var(--ac)),color-mix(in srgb,rgb(var(--ac)) 62%,#1a0f3a))!important;color:#fff!important}.rel a i svg{fill:#fff!important}
 /* الباقات والبطاقات: لون لكل وحدة */
-.pk>:nth-child(4n+1),.acc-g>:nth-child(6n+1){--ac:255,96,122;--al:255,186,146;--btn:linear-gradient(100deg,#d8245c,#d04a24)}
-.pk>:nth-child(4n+2),.acc-g>:nth-child(6n+2){--ac:104,158,255;--al:146,222,255;--btn:linear-gradient(100deg,#2c5ce4,#1a78bd)}
-.pk>:nth-child(4n+3),.acc-g>:nth-child(6n+3){--ac:172,126,255;--al:240,176,255;--btn:linear-gradient(100deg,#6f3fe6,#a83cc8)}
-.pk>:nth-child(4n+4),.acc-g>:nth-child(6n+4){--ac:52,206,168;--al:170,246,206;--btn:linear-gradient(100deg,#0b7c66,#13806f)}
+.pk>:nth-child(4n+1),.acc-g>:nth-child(6n+1){--ac:242,180,90;--al:255,226,168;--on:22,15,5;--btn:linear-gradient(135deg,#ffe2a8,#f2b45a 55%,#d6912f)}
+.pk>:nth-child(4n+2),.acc-g>:nth-child(6n+2){--ac:104,158,255;--al:146,222,255;--on:255,255,255;--btn:linear-gradient(100deg,#2c5ce4,#1a78bd)}
+.pk>:nth-child(4n+3),.acc-g>:nth-child(6n+3){--ac:172,126,255;--al:240,176,255;--on:255,255,255;--btn:linear-gradient(100deg,#6f3fe6,#a83cc8)}
+.pk>:nth-child(4n+4),.acc-g>:nth-child(6n+4){--ac:52,206,168;--al:170,246,206;--on:255,255,255;--btn:linear-gradient(100deg,#0b7c66,#13806f)}
 .acc-g>:nth-child(6n+5){--ac:255,146,72;--al:255,210,130}
 .acc-g>:nth-child(6n+6){--ac:255,112,176;--al:214,170,255}
-.pk a.btn.go[href]:not(#z){background:var(--btn)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 14px 30px -18px rgba(var(--ac),.9)!important}
-.pk .tag{background:var(--btn)!important;color:#fff!important}
+.pk a.btn.go[href]:not(#z){background:var(--btn)!important;color:rgb(var(--on))!important;border-color:transparent!important;box-shadow:0 14px 30px -18px rgba(var(--ac),.9)!important}
+.pk .tag{background:var(--btn)!important;color:rgb(var(--on))!important}
 /* الاستشارة أزرق */
 a.btn[href*="consultation"],.osx a[href*="consultation"],.osx a[href="#contact"]{background:linear-gradient(100deg,#2c5ce4,#1a78bd)!important;border-color:transparent!important;color:#fff!important}
-:where(.osx-r li:nth-child(1)){--ac:255,96,122;--al:255,186,146}
+:where(.osx-r li:nth-child(1)){--ac:242,180,90;--al:255,226,168}
 :where(.osx-r li:nth-child(2)){--ac:172,126,255;--al:240,176,255}
 :where(.osx-r li:nth-child(3)){--ac:52,206,168;--al:170,246,206}
 :where(.osx-r li:nth-child(4)){--ac:104,158,255;--al:146,222,255}
@@ -56,3 +56,5 @@ html{background:#0f0b22!important}
 /* حلقة OSMAN / WORK: ذهبي لامع مثل العدسة الثلاثية */
 .osx-wm,.osx-ln{--ac:242,180,90;--al:255,236,190;--ad:138,90,28}
 .osx-ln i{background:radial-gradient(circle,#050506 0 33%,#1a130a 34% 39%,transparent 40%),conic-gradient(from 210deg,#8a5a1c,#f2b45a 9%,#fff6dc 16%,#f2b45a 24%,#a86c22 36%,#ffe2a8 47%,#c98a35 57%,#7a4d16 68%,#f6d38a 80%,#fffaf0 86%,#d99a3e 93%,#8a5a1c)!important;box-shadow:inset 0 0 .05em .012em rgba(255,246,220,.85),0 .05em .22em rgba(0,0,0,.55)!important}
+/* شعار العدسة والاسم ذهبي ثابت */
+.brand,.nav .brand,header .brand,.tp .brand,.logo{--ac:242,180,90;--al:255,226,168;--ad:138,90,28}
