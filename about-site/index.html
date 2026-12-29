@@ -5,7 +5,7 @@
   Copying or reusing the design, code, images or text without written permission is prohibited.
   جميع الحقوق محفوظة لإسماعيل عثمان. يُمنع نسخ التصميم أو الكود أو الصور أو النصوص دون إذن كتابي.
 -->
-<html lang="en" dir="ltr" data-lx-rv="main section">
+<html data-ac="red" lang="en" dir="ltr" data-lx-rv="main section">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://*.clarity.ms; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co https://formspree.io https://script.google.com; upgrade-insecure-requests">
@@ -14,6 +14,7 @@
 <meta name="copyright" content="© 2026 Ismueil Osman إسماعيل عثمان. All rights reserved.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>About This Site | Ismueil Osman</title>
+<link rel="stylesheet" href="/css/theme.css?v=1">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/thmanyahsans-Regular.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/assets/fonts/thmanyahsans-Black.woff2" crossorigin><style>/* خط ثمانية © ثمانية للنشر والتوزيع، بإذنهم */@font-face{font-family:thmanyahsans;font-weight:300;font-display:swap;src:url(/assets/fonts/thmanyahsans-Light.woff2) format('woff2')}@font-face{font-family:thmanyahsans;font-weight:400;font-display:swap;src:url(/assets/fonts/thmanyahsans-Regular.woff2) format('woff2')}@font-face{font-family:thmanyahsans;font-weight:500 600;font-display:swap;src:url(/assets/fonts/thmanyahsans-Medium.woff2) format('woff2')}@font-face{font-family:thmanyahsans;font-weight:700 800;font-display:swap;src:url(/assets/fonts/thmanyahsans-Bold.woff2) format('woff2')}@font-face{font-family:thmanyahsans;font-weight:900;font-display:swap;src:url(/assets/fonts/thmanyahsans-Black.woff2) format('woff2')}h1,h2,h3{text-wrap:balance}</style>
 <meta name="description" content="The concept, design system and technology behind ismueilosman.com: a camera-and-aperture idea built with Three.js, View Transitions and hand-written code.">
 <link rel="canonical" href="https://ismueilosman.com/about-site/">
@@ -23,30 +24,30 @@
 <meta property="og:description" content="Concept, design system and technology behind ismueilosman.com.">
 <meta property="og:url" content="https://ismueilosman.com/about-site/">
 <meta property="og:image" content="https://ismueilosman.com/assets/img/og-image-v2.jpg">
-<meta name="theme-color" content="#07080c">
+<meta name="theme-color" content="#0f0b22">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=2">
 
 <style>
-:root{--ink:#07080c;--panel:#10121a;--amber:#f2b45a;--text:#eceef4;--mute:#a9afbf;--line:rgba(255,255,255,.09)}
+:root{--ink:rgb(var(--t07080c));--panel:rgb(var(--t10121a));--amber:rgb(var(--ac));--text:rgb(var(--teceef4));--mute:rgb(var(--ta9afbf));--line:rgba(255,255,255,.09)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{font-family:thmanyahsans,system-ui,sans-serif;background:var(--ink);color:var(--text);line-height:1.7;overflow-x:hidden;
-  background-image:radial-gradient(60% 50% at 15% -5%,rgba(242,180,90,.14),transparent 60%)}
+  background-image:radial-gradient(60% 50% at 15% -5%,rgba(var(--ac),.14),transparent 60%)}
 a{color:inherit}
 .top{max-width:72rem;margin:0 auto;padding:1.2rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
 .brand{display:flex;align-items:center;gap:.55rem;text-decoration:none;font:900 1.15rem thmanyahsans,sans-serif;white-space:nowrap}
-.brand b{color:var(--amber)}.brand svg{width:1.6rem;height:1.6rem}
+.brand b{color:rgb(var(--ac))}.brand svg{width:1.6rem;height:1.6rem}
 .back{font:700 .9rem thmanyahsans,sans-serif;text-decoration:none;color:var(--mute);padding:.5rem .95rem;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
-.back:hover{color:var(--text);border-color:rgba(242,180,90,.5)}
+.back:hover{color:var(--text);border-color:rgba(var(--ac),.5)}
 main{max-width:72rem;margin:0 auto;padding:2rem 1.25rem 5rem}
-.k{font:700 .78rem thmanyahsans,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--amber)}
+.k{font:700 .78rem thmanyahsans,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:rgb(var(--ac))}
 h1{font:900 clamp(2.4rem,7vw,5.2rem)/1.02 thmanyahsans,sans-serif;letter-spacing:-.02em;margin:.8rem 0 1.2rem;max-width:16ch}
-h1 em{font-style:normal;color:var(--amber)}
+h1 em{font-style:normal;color:rgb(var(--ac))}
 .lead{font-size:clamp(1.05rem,2vw,1.25rem);color:var(--mute);max-width:44rem}
 section{margin-top:4.5rem}
 h2{font:800 clamp(1.5rem,3.4vw,2.2rem)/1.15 thmanyahsans,sans-serif;margin:.5rem 0 1.4rem}
-p{color:#c9cdd8;max-width:46rem}p+p{margin-top:1rem}
+p{color:rgb(var(--tc9cdd8));max-width:46rem}p+p{margin-top:1rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1rem}
 .c{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:1.4rem}
 .c h3{font:800 1.1rem thmanyahsans,sans-serif;margin-bottom:.4rem}.c p{font-size:.95rem;color:var(--mute)}
@@ -61,11 +62,11 @@ p{color:#c9cdd8;max-width:46rem}p+p{margin-top:1rem}
 .ap{display:flex;gap:2rem;align-items:center;flex-wrap:wrap}
 .ap svg{width:9rem;height:9rem;flex:none}
 ul.t{list-style:none;display:grid;gap:.6rem;max-width:46rem}
-ul.t li{display:flex;gap:.8rem;color:#c9cdd8}ul.t li:before{content:"";flex:none;width:.45rem;height:.45rem;margin-top:.7rem;border-radius:50%;background:var(--amber)}
+ul.t li{display:flex;gap:.8rem;color:rgb(var(--tc9cdd8))}ul.t li:before{content:"";flex:none;width:.45rem;height:.45rem;margin-top:.7rem;border-radius:50%;background:rgb(var(--ac))}
 .cr{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem}
-.cta{display:inline-flex;margin-top:2rem;background:var(--amber);color:#111;text-decoration:none;font:800 1rem thmanyahsans,sans-serif;padding:.85rem 1.4rem;border-radius:999px}
+.cta{display:inline-flex;margin-top:2rem;background:var(--btn);color:rgb(var(--on));text-decoration:none;font:800 1rem thmanyahsans,sans-serif;padding:.85rem 1.4rem;border-radius:999px}
 footer{border-top:1px solid var(--line);padding:2rem 1.25rem;text-align:center;color:var(--mute);font-size:.9rem}
-:where(a,button):focus-visible{outline:2px solid #f2b45a;outline-offset:3px;border-radius:6px}
+:where(a,button):focus-visible{outline:2px solid rgb(var(--ac));outline-offset:3px;border-radius:6px}
 @view-transition{navigation:auto}::view-transition{background:#000}
 @keyframes irisClose{from{clip-path:circle(71% at 50% 50%);transform:scale(1)}to{clip-path:circle(0% at 50% 50%);transform:scale(1.04)}}
 @keyframes irisOpen{from{clip-path:circle(0% at 50% 50%);transform:scale(1.05)}to{clip-path:circle(71% at 50% 50%);transform:scale(1)}}
@@ -76,26 +77,26 @@ footer{border-top:1px solid var(--line);padding:2rem 1.25rem;text-align:center;c
 <!--LUXE:css--><style>
 html,body{max-width:100%;overflow-x:clip}
 body{position:relative}
-body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(60% 45% at 85% -8%,rgba(242,180,90,.16),transparent 62%),radial-gradient(45% 40% at -5% 45%,rgba(242,180,90,.06),transparent 70%),radial-gradient(50% 40% at 100% 100%,rgba(138,90,28,.09),transparent 70%)}
-body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(242,180,90,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(242,180,90,.035) 1px,transparent 1px);background-size:72px 72px;-webkit-mask-image:radial-gradient(75% 60% at 70% 0,#000,transparent 78%);mask-image:radial-gradient(75% 60% at 70% 0,#000,transparent 78%)}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(60% 45% at 85% -8%,rgba(var(--ac),.16),transparent 62%),radial-gradient(45% 40% at -5% 45%,rgba(var(--ac),.06),transparent 70%),radial-gradient(50% 40% at 100% 100%,rgba(var(--ad),.09),transparent 70%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(var(--ac),.035) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--ac),.035) 1px,transparent 1px);background-size:72px 72px;-webkit-mask-image:radial-gradient(75% 60% at 70% 0,#000,transparent 78%);mask-image:radial-gradient(75% 60% at 70% 0,#000,transparent 78%)}
 main h2{position:relative}
-main section>h2::after,main .sh>h2::after{content:"";display:block;width:3.4rem;height:2px;margin-top:.8rem;border-radius:2px;background:linear-gradient(90deg,#ffe2a8,#f2b45a,#8a5a1c)}
+main section>h2::after,main .sh>h2::after{content:"";display:block;width:3.4rem;height:2px;margin-top:.8rem;border-radius:2px;background:linear-gradient(90deg,rgb(var(--al)),rgb(var(--ac)),rgb(var(--ad)))}
 main section{scroll-margin-top:5rem}
-.lx-tp{position:sticky;top:0;z-index:60;backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);background:linear-gradient(180deg,rgba(7,8,12,.88),rgba(7,8,12,.58));border-bottom:1px solid rgba(242,180,90,.12)}
+.lx-tp{position:sticky;top:0;z-index:60;backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);background:linear-gradient(180deg,rgba(var(--t07080c),.88),rgba(var(--t07080c),.58));border-bottom:1px solid rgba(var(--ac),.12)}
 .lx-in{max-width:76rem;margin:0 auto;padding:.85rem clamp(1.25rem,4vw,2.5rem);display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.lx-br{display:flex;align-items:center;gap:.6rem;font:900 1.15rem thmanyahsans,sans-serif;white-space:nowrap;color:#eceef4;text-decoration:none}.lx-br b{color:#f2b45a}.lx-br svg{width:1.7rem;height:1.7rem}
+.lx-br{display:flex;align-items:center;gap:.6rem;font:900 1.15rem thmanyahsans,sans-serif;white-space:nowrap;color:rgb(var(--teceef4));text-decoration:none}.lx-br b{color:rgb(var(--ac))}.lx-br svg{width:1.7rem;height:1.7rem}
 .lx-nv{display:flex;align-items:center;gap:.5rem}
-.lx-nv a{font:700 .88rem thmanyahsans,sans-serif;color:#a9afbf;padding:.55rem 1rem;border:1px solid rgba(255,255,255,.08);border-radius:999px;white-space:nowrap;text-decoration:none;transition:.3s}
-.lx-nv a:hover{color:#ffe3a3;border-color:rgba(242,180,90,.45)}
-.lx-nv .hb{display:grid;place-items:center;width:2.6rem;height:2.6rem;padding:0;color:#f2b45a;border-color:rgba(242,180,90,.35);background:rgba(242,180,90,.06)}.lx-nv .hb svg{width:1.15rem;height:1.15rem;fill:currentColor}
-.lx-nv .st{color:#120c02;border:0;background:linear-gradient(135deg,#ffe2a8,#f2b45a 55%,#c98a35);box-shadow:0 10px 26px -12px rgba(242,180,90,.8)}
-.lx-ft{text-align:start;margin-top:clamp(4rem,8vw,6rem);border-top:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,rgba(242,180,90,.03),transparent);color:#eceef4}
+.lx-nv a{font:700 .88rem thmanyahsans,sans-serif;color:rgb(var(--ta9afbf));padding:.55rem 1rem;border:1px solid rgba(255,255,255,.08);border-radius:999px;white-space:nowrap;text-decoration:none;transition:.3s}
+.lx-nv a:hover{color:rgb(var(--al));border-color:rgba(var(--ac),.45)}
+.lx-nv .hb{display:grid;place-items:center;width:2.6rem;height:2.6rem;padding:0;color:rgb(var(--ac));border-color:rgba(var(--ac),.35);background:rgba(var(--ac),.06)}.lx-nv .hb svg{width:1.15rem;height:1.15rem;fill:currentColor}
+.lx-nv .st{color:rgb(var(--on));border:0;background:var(--btn);box-shadow:0 10px 26px -12px rgba(var(--ac),.8)}
+.lx-ft{text-align:start;margin-top:clamp(4rem,8vw,6rem);border-top:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,rgba(var(--ac),.03),transparent);color:rgb(var(--teceef4))}
 .lx-ft .w{max-width:76rem;margin:0 auto;padding:3.2rem clamp(1.25rem,4vw,2.5rem) 2.2rem;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:2.5rem}
-.lx-ft h4{font:800 .95rem thmanyahsans,sans-serif;color:#ffe3a3;margin:0 0 .9rem}
-.lx-ft ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;color:#a9afbf;font-size:.92rem}.lx-ft a{color:inherit;text-decoration:none}.lx-ft ul a:hover{color:#f2b45a}
-.lx-ft .ab p{color:#a9afbf;font-size:.92rem;margin:.8rem 0 0;max-width:22rem;line-height:1.8}
-.lx-ft .cp{grid-column:1/-1;padding-top:1.6rem;border-top:1px solid rgba(255,255,255,.08);color:#6f7380;font-size:.84rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
-.lx-ft .cp b{font:700 .78rem thmanyahsans,sans-serif;letter-spacing:.24em;color:#5a5e69;direction:ltr}
+.lx-ft h4{font:800 .95rem thmanyahsans,sans-serif;color:rgb(var(--al));margin:0 0 .9rem}
+.lx-ft ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;color:rgb(var(--ta9afbf));font-size:.92rem}.lx-ft a{color:inherit;text-decoration:none}.lx-ft ul a:hover{color:rgb(var(--ac))}
+.lx-ft .ab p{color:rgb(var(--ta9afbf));font-size:.92rem;margin:.8rem 0 0;max-width:22rem;line-height:1.8}
+.lx-ft .cp{grid-column:1/-1;padding-top:1.6rem;border-top:1px solid rgba(255,255,255,.08);color:rgb(var(--t6f7380));font-size:.84rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
+.lx-ft .cp b{font:700 .78rem thmanyahsans,sans-serif;letter-spacing:.24em;color:rgb(var(--t5a5e69));direction:ltr}
 .lx-rv{opacity:0;transform:translateY(22px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}.lx-rv.on{opacity:1;transform:none}
 @media (max-width:860px){.lx-ft .w{grid-template-columns:1fr 1fr}.lx-ft .ab{grid-column:1/-1}}
 @media (max-width:620px){.lx-nv .nv{display:none}.lx-nv a{padding:.5rem .8rem}.lx-ft .w{grid-template-columns:1fr}}
@@ -103,7 +104,7 @@ main section{scroll-margin-top:5rem}
 </style><!--/LUXE:css-->
 </head>
 <body>
-<!--LUXE:head--><header class="lx-tp"><div class="lx-in"><a class="lx-br" href="/" aria-label="Ismueil Osman, home"><svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="46" fill="none" stroke="#f2b45a" stroke-width="5"/><circle r="41" fill="#f2b45a"/><polygon fill="#07080c" points="4.74,-19.02 18.84,-5.40 14.10,13.62 -4.74,19.02 -18.84,5.40 -14.10,-13.62"/><g stroke="#07080c" stroke-width="3" stroke-linecap="round"><line x1="4.74" y1="-19.02" x2="-15.06" y2="-38.14"/><line x1="18.84" y1="-5.40" x2="25.50" y2="-32.11"/><line x1="14.10" y1="13.62" x2="40.55" y2="6.03"/><line x1="-4.74" y1="19.02" x2="15.06" y2="38.14"/><line x1="-18.84" y1="5.40" x2="-25.50" y2="32.11"/><line x1="-14.10" y1="-13.62" x2="-40.55" y2="-6.03"/></g></svg><span>Ismueil <b>Osman</b></span></a><nav class="lx-nv"><a class="hb" href="/" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3L12 3z"/></svg></a><a class="nv" href="/work/">My work</a><a class="st" href="/app/store/">Store</a></nav></div></header><!--/LUXE:head-->
+<!--LUXE:head--><header class="lx-tp"><div class="lx-in"><a class="lx-br" href="/" aria-label="Ismueil Osman, home"><svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="46" fill="none" stroke="rgb(var(--ac))" stroke-width="5"/><circle r="41" fill="rgb(var(--ac))"/><polygon fill="rgb(var(--t07080c))" points="4.74,-19.02 18.84,-5.40 14.10,13.62 -4.74,19.02 -18.84,5.40 -14.10,-13.62"/><g stroke="rgb(var(--t07080c))" stroke-width="3" stroke-linecap="round"><line x1="4.74" y1="-19.02" x2="-15.06" y2="-38.14"/><line x1="18.84" y1="-5.40" x2="25.50" y2="-32.11"/><line x1="14.10" y1="13.62" x2="40.55" y2="6.03"/><line x1="-4.74" y1="19.02" x2="15.06" y2="38.14"/><line x1="-18.84" y1="5.40" x2="-25.50" y2="32.11"/><line x1="-14.10" y1="-13.62" x2="-40.55" y2="-6.03"/></g></svg><span>Ismueil <b>Osman</b></span></a><nav class="lx-nv"><a class="hb" href="/" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3L12 3z"/></svg></a><a class="nv" href="/work/">My work</a><a class="st" href="/app/store/">Store</a></nav></div></header><!--/LUXE:head-->
 <main>
   <p class="k">About this site</p>
   <h1>A website that behaves like <em>a camera</em>.</h1>
@@ -120,7 +121,7 @@ main section{scroll-margin-top:5rem}
     <p class="k">02 — The mark</p>
     <h2>Six blades, one opening</h2>
     <div class="ap">
-      <svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="46" fill="none" stroke="#f2b45a" stroke-width="5"/><circle r="41" fill="#f2b45a"/><polygon fill="#07080c" points="4.74,-19.02 18.84,-5.40 14.10,13.62 -4.74,19.02 -18.84,5.40 -14.10,-13.62"/><g stroke="#07080c" stroke-width="3" stroke-linecap="round"><line x1="4.74" y1="-19.02" x2="-15.06" y2="-38.14"/><line x1="18.84" y1="-5.40" x2="25.50" y2="-32.11"/><line x1="14.10" y1="13.62" x2="40.55" y2="6.03"/><line x1="-4.74" y1="19.02" x2="15.06" y2="38.14"/><line x1="-18.84" y1="5.40" x2="-25.50" y2="32.11"/><line x1="-14.10" y1="-13.62" x2="-40.55" y2="-6.03"/></g></svg>
+      <svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="46" fill="none" stroke="rgb(var(--ac))" stroke-width="5"/><circle r="41" fill="rgb(var(--ac))"/><polygon fill="rgb(var(--t07080c))" points="4.74,-19.02 18.84,-5.40 14.10,13.62 -4.74,19.02 -18.84,5.40 -14.10,-13.62"/><g stroke="rgb(var(--t07080c))" stroke-width="3" stroke-linecap="round"><line x1="4.74" y1="-19.02" x2="-15.06" y2="-38.14"/><line x1="18.84" y1="-5.40" x2="25.50" y2="-32.11"/><line x1="14.10" y1="13.62" x2="40.55" y2="6.03"/><line x1="-4.74" y1="19.02" x2="15.06" y2="38.14"/><line x1="-18.84" y1="5.40" x2="-25.50" y2="32.11"/><line x1="-14.10" y1="-13.62" x2="-40.55" y2="-6.03"/></g></svg>
       <p>The logo is generated from code: six straight blades rotated around a centre, captured at the moment the aperture is about 60% closed. The same geometry drives the page transition, so the brand and the motion share one idea.</p>
     </div>
   </section>
@@ -129,11 +130,11 @@ main section{scroll-margin-top:5rem}
     <p class="k">03 — Colour</p>
     <h2>Darkroom and tungsten</h2>
     <div class="sw">
-      <div><i style="background:#07080c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)"></i><span><b>Ink</b>#07080C</span></div>
-      <div><i style="background:#10121a"></i><span><b>Panel</b>#10121A</span></div>
-      <div><i style="background:#f2b45a"></i><span><b>Amber</b>#F2B45A</span></div>
-      <div><i style="background:#eceef4"></i><span><b>Paper</b>#ECEEF4</span></div>
-      <div><i style="background:#a9afbf"></i><span><b>Mist</b>#A9AFBF</span></div>
+      <div><i style="background:rgb(var(--t07080c));box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)"></i><span><b>Ink</b>#07080C</span></div>
+      <div><i style="background:rgb(var(--t10121a))"></i><span><b>Panel</b>#10121A</span></div>
+      <div><i style="background:rgb(var(--ac))"></i><span><b>Amber</b>#F2B45A</span></div>
+      <div><i style="background:rgb(var(--teceef4))"></i><span><b>Paper</b>#ECEEF4</span></div>
+      <div><i style="background:rgb(var(--ta9afbf))"></i><span><b>Mist</b>#A9AFBF</span></div>
     </div>
     <p style="margin-top:1.2rem">Near-black, like a darkroom, with a single warm amber taken from tungsten light. The amber is used only for actions and key numbers, so the eye always knows where to go.</p>
   </section>
@@ -181,7 +182,7 @@ main section{scroll-margin-top:5rem}
     <a class="cta" href="/consultation/?lang=en">Book a free consultation</a>
   </section>
 </main>
-<!--LUXE:foot--><footer class="lx-ft"><div class="w"><div class="ab"><a class="lx-br" href="/"><svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="46" fill="none" stroke="#f2b45a" stroke-width="5"/><circle r="41" fill="#f2b45a"/><polygon fill="#07080c" points="4.74,-19.02 18.84,-5.40 14.10,13.62 -4.74,19.02 -18.84,5.40 -14.10,-13.62"/><g stroke="#07080c" stroke-width="3" stroke-linecap="round"><line x1="4.74" y1="-19.02" x2="-15.06" y2="-38.14"/><line x1="18.84" y1="-5.40" x2="25.50" y2="-32.11"/><line x1="14.10" y1="13.62" x2="40.55" y2="6.03"/><line x1="-4.74" y1="19.02" x2="15.06" y2="38.14"/><line x1="-18.84" y1="5.40" x2="-25.50" y2="32.11"/><line x1="-14.10" y1="-13.62" x2="-40.55" y2="-6.03"/></g></svg><span>Ismueil <b>Osman</b></span></a><p>Photographer, digital marketer, designer and web developer in Saudi Arabia.</p></div><div><h4>Services</h4><ul><li><a href="/logo-design/">Logo design</a></li><li><a href="/google-maps/">Google Maps listing</a></li><li><a href="/photographer/">Photographer</a></li><li><a href="/restaurant-photography/">Restaurant & product photography</a></li><li><a href="/motion-graphics/">Motion graphics</a></li><li><a href="/video-editing/">Video editing</a></li><li><a href="/graphic-design/">Graphic design</a></li><li><a href="/digital-marketing/">Digital marketing</a></li><li><a href="/ad-campaigns/">Snapchat, TikTok & Google ads</a></li><li><a href="/social-media-management/">Social media management</a></li><li><a href="/web-development/">Websites, apps & platforms</a></li></ul></div><div><h4>More</h4><ul><li><a href="/work/">My work</a></li><li><a href="/consultation/">Free consultation</a></li><li><a href="/media/">In the media</a></li><li><a href="/press/">Press photos</a></li><li><a href="/assets/ismueil-osman-profile-en.pdf?v=6" target="_blank" rel="noopener">Profile (PDF)</a></li><li><a href="https://www.alwatan.com.sa/author/%D8%A5%D8%B3%D9%85%D8%A7%D8%B9%D9%8A%D9%84-%D8%B9%D8%AB%D9%85%D8%A7%D9%86" target="_blank" rel="noopener">Al-Watan columns</a></li></ul></div><div class="cp"><span>© 2026 Ismueil Osman. All rights reserved.</span><b>ISMUEILOSMAN.COM</b></div></div></footer><!--/LUXE:foot-->
+<!--LUXE:foot--><footer class="lx-ft"><div class="w"><div class="ab"><a class="lx-br" href="/"><svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="46" fill="none" stroke="rgb(var(--ac))" stroke-width="5"/><circle r="41" fill="rgb(var(--ac))"/><polygon fill="rgb(var(--t07080c))" points="4.74,-19.02 18.84,-5.40 14.10,13.62 -4.74,19.02 -18.84,5.40 -14.10,-13.62"/><g stroke="rgb(var(--t07080c))" stroke-width="3" stroke-linecap="round"><line x1="4.74" y1="-19.02" x2="-15.06" y2="-38.14"/><line x1="18.84" y1="-5.40" x2="25.50" y2="-32.11"/><line x1="14.10" y1="13.62" x2="40.55" y2="6.03"/><line x1="-4.74" y1="19.02" x2="15.06" y2="38.14"/><line x1="-18.84" y1="5.40" x2="-25.50" y2="32.11"/><line x1="-14.10" y1="-13.62" x2="-40.55" y2="-6.03"/></g></svg><span>Ismueil <b>Osman</b></span></a><p>Photographer, digital marketer, designer and web developer in Saudi Arabia.</p></div><div><h4>Services</h4><ul><li><a href="/logo-design/">Logo design</a></li><li><a href="/google-maps/">Google Maps listing</a></li><li><a href="/photographer/">Photographer</a></li><li><a href="/restaurant-photography/">Restaurant & product photography</a></li><li><a href="/motion-graphics/">Motion graphics</a></li><li><a href="/video-editing/">Video editing</a></li><li><a href="/graphic-design/">Graphic design</a></li><li><a href="/digital-marketing/">Digital marketing</a></li><li><a href="/ad-campaigns/">Snapchat, TikTok & Google ads</a></li><li><a href="/social-media-management/">Social media management</a></li><li><a href="/web-development/">Websites, apps & platforms</a></li></ul></div><div><h4>More</h4><ul><li><a href="/work/">My work</a></li><li><a href="/consultation/">Free consultation</a></li><li><a href="/media/">In the media</a></li><li><a href="/press/">Press photos</a></li><li><a href="/assets/ismueil-osman-profile-en.pdf?v=6" target="_blank" rel="noopener">Profile (PDF)</a></li><li><a href="https://www.alwatan.com.sa/author/%D8%A5%D8%B3%D9%85%D8%A7%D8%B9%D9%8A%D9%84-%D8%B9%D8%AB%D9%85%D8%A7%D9%86" target="_blank" rel="noopener">Al-Watan columns</a></li></ul></div><div class="cp"><span>© 2026 Ismueil Osman. All rights reserved.</span><b>ISMUEILOSMAN.COM</b></div></div></footer><!--/LUXE:foot-->
 <script>(function(e){if(e)e.textContent=new Date().getFullYear()})(document.getElementById('y'))</script>
 <script src="/js/fx.js?v=20261025b" defer></script>
 <!--LUXE:js--><script>(function(){if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{rootMargin:'0px 0px -6% 0px'});

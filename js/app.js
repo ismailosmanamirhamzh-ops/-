@@ -565,7 +565,7 @@ try{
     function adraw(t,fa){var r=5+26*t,ph=(1-t)*35*Math.PI/180,R=41,V=[],i,h,P;
       for(i=0;i<6;i++){var a=ph+i*Math.PI/3-Math.PI/2;V.push([r*Math.cos(a),r*Math.sin(a)])}
       P='M'+R+',0A'+R+','+R+' 0 1,0 -'+R+',0A'+R+','+R+' 0 1,0 '+R+',0ZM'+V.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join('L')+'Z';
-      h='<circle r="46" fill="none" stroke="#f2b45a" stroke-width="5"/><path fill="#f2b45a" fill-opacity="'+fa+'" fill-rule="evenodd" d="'+P+'"/><g stroke="#f2b45a" stroke-width="3.2" stroke-linecap="round">';
+      h='<circle r="46" fill="none" stroke="rgb(var(--ac))" stroke-width="5"/><path fill="rgb(var(--ac))" fill-opacity="'+fa+'" fill-rule="evenodd" d="'+P+'"/><g stroke="rgb(var(--ac))" stroke-width="3.2" stroke-linecap="round">';
       for(i=0;i<6;i++){var X=V[i][0],Y=V[i][1],n=V[(i+1)%6],dx=X-n[0],dy=Y-n[1],L=Math.hypot(dx,dy);dx/=L;dy/=L;
         var b=2*(X*dx+Y*dy),cc=X*X+Y*Y-R*R,k=(-b+Math.sqrt(b*b-4*cc))/2;
         h+='<line x1="'+X.toFixed(1)+'" y1="'+Y.toFixed(1)+'" x2="'+(X+dx*k).toFixed(1)+'" y2="'+(Y+dy*k).toFixed(1)+'"/>'}
@@ -724,8 +724,8 @@ try{
   function draw(svg,t){
     var r=4+26*t,ph=(1-t)*35*Math.PI/180,R=41,V=[],i,h='';
     for(i=0;i<6;i++){var a=ph+i*Math.PI/3-Math.PI/2;V.push([r*Math.cos(a),r*Math.sin(a)])}
-    h+='<circle r="46" fill="none" stroke="#f2b45a" stroke-width="5"/><circle r="'+R+'" fill="#f2b45a"/>';
-    h+='<polygon fill="#07080c" points="'+V.map(function(p){return p[0].toFixed(2)+','+p[1].toFixed(2)}).join(' ')+'"/><g stroke="#07080c" stroke-width="3" stroke-linecap="round">';
+    h+='<circle r="46" fill="none" stroke="rgb(var(--ac))" stroke-width="5"/><circle r="'+R+'" fill="rgb(var(--ac))"/>';
+    h+='<polygon fill="rgb(var(--t07080c))" points="'+V.map(function(p){return p[0].toFixed(2)+','+p[1].toFixed(2)}).join(' ')+'"/><g stroke="rgb(var(--t07080c))" stroke-width="3" stroke-linecap="round">';
     for(i=0;i<6;i++){var x=V[i][0],y=V[i][1],n=V[(i+1)%6],dx=x-n[0],dy=y-n[1],L=Math.hypot(dx,dy);dx/=L;dy/=L;
       var b=2*(x*dx+y*dy),c=x*x+y*y-R*R,s=(-b+Math.sqrt(b*b-4*c))/2;
       h+='<line x1="'+x.toFixed(2)+'" y1="'+y.toFixed(2)+'" x2="'+(x+dx*s).toFixed(2)+'" y2="'+(y+dy*s).toFixed(2)+'"/>'}
