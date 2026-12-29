@@ -9,8 +9,8 @@
   "scope": "/app/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#07080c",
-  "theme_color": "#07080c",
+  "background_color": "#0f0b22",
+  "theme_color": "#0f0b22",
   "categories": [
     "business",
     "photography",
