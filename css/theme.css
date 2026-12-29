@@ -62,3 +62,11 @@ html{background:#0f0b22!important}
 .osx-ln i{background:radial-gradient(circle,#050506 0 33%,#1a130a 34% 39%,transparent 40%),conic-gradient(from 210deg,#8a5a1c,#f2b45a 9%,#fff6dc 16%,#f2b45a 24%,#a86c22 36%,#ffe2a8 47%,#c98a35 57%,#7a4d16 68%,#f6d38a 80%,#fffaf0 86%,#d99a3e 93%,#8a5a1c)!important;box-shadow:inset 0 0 .05em .012em rgba(255,246,220,.85),0 .05em .22em rgba(0,0,0,.55)!important}
 /* شعار العدسة والاسم ذهبي ثابت */
 .brand,.nav .brand,header .brand,.tp .brand,.logo{--ac:242,180,90;--al:255,226,168;--ad:138,90,28}
+/* لمعة ذهبية على زر «شاهد أعمالي» */
+a.osx-b1,.flm a.g,a.hx-b1,a.btn.tag-btn[href="/work/"]{background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.45) 47%,rgba(255,255,255,.95) 50%,rgba(255,255,255,.45) 53%,transparent 60%) var(--cx) 0/220% 100% no-repeat,linear-gradient(100deg,#ffe3a6,#f0b95c 32%,#d9942f 52%,#f7c974 74%,#ffe9b8) var(--cy) 0/220% 100%!important;border:1px solid rgba(255,240,205,.75)!important;color:#1a1004!important;box-shadow:0 0 0 4px rgba(245,189,99,.16),0 14px 40px -10px rgba(245,176,72,.85),inset 0 1px 0 rgba(255,255,255,.75)!important;animation:cslx 4.6s 1.1s cubic-bezier(.45,.05,.3,1) infinite}
+@media(prefers-reduced-motion:reduce){a.osx-b1,.flm a.g,a.hx-b1,a.btn.tag-btn[href="/work/"]{animation:none;--cx:-60%;--cy:20%}}
+/* بطاقات الخدمات: صور أوضح، والتعتيم تحت النص فقط */
+#services .svx-c{min-height:25rem}
+#services .svx-c img{filter:none}
+#services .svx-c::after{background:linear-gradient(180deg,rgba(6,5,14,0) 34%,rgba(6,5,14,.62) 58%,rgba(6,5,14,.94) 82%)}
+#services .svx-c:hover img,#services .svx-c:focus-within img{filter:brightness(1.06)}

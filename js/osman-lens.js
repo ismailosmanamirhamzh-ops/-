@@ -27,6 +27,10 @@ const grip=new THREE.Mesh(new THREE.CylinderGeometry(1.025,1.025,.2,160,1,true),
 const ridge=new THREE.BoxGeometry(.012,.018,.2);
 for(let i=0;i<72;i++){const r=new THREE.Mesh(ridge,goldDeep);const a=i/72*Math.PI*2;r.position.set(Math.cos(a)*1.032,Math.sin(a)*1.032,.1);r.rotation.z=a;lens.add(r)}
 const lip=new THREE.Mesh(new THREE.TorusGeometry(.76,.028,24,160),gold);lip.position.z=.55;lens.add(lip);
+/* وجه ذهبي داخلي وكمّ أسود يقفلان الفراغ بين الحلقة والشفرات */
+const bz=new THREE.RingGeometry(.6,.925,160,6);{const p=bz.attributes.position,n=bz.attributes.normal;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),r=Math.hypot(x,y),k=(r-.76)*2.6;n.setXYZ(i,x/r*k,y/r*k,1)}}
+const bezel=new THREE.Mesh(bz,gold);bezel.position.z=.548;lens.add(bezel);
+const cone=new THREE.Mesh(new THREE.CylinderGeometry(.605,.6,.37,96,1,true),new THREE.MeshStandardMaterial({color:0x17120d,metalness:.6,roughness:.5,side:THREE.DoubleSide}));cone.rotation.x=Math.PI/2;cone.position.z=.365;lens.add(cone);
 const tube=new THREE.Mesh(new THREE.CylinderGeometry(.6,.5,.9,96,1,true),inner);tube.rotation.x=Math.PI/2;tube.position.z=.1;lens.add(tube);
 /* فتحة العدسة السباعية */
 const N=7,R=.6;

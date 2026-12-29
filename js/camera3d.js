@@ -3,7 +3,7 @@
    إذا تعذّر WebGL أو تحميل المكتبة تبقى صورة الكاميرا القديمة كما هي. */
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const stage = document.getElementById('cam3d');
 const oldCam = document.getElementById('cam');
@@ -24,205 +24,36 @@ function init() {
   renderer.setPixelRatio(DPR);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 1.12;
   const cv = renderer.domElement;
   cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none';
   cv.setAttribute('aria-hidden', 'true');
 
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environment = pmrem.fromScene(studioEnv(), 0.02).texture;
 
   const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 500);
 
   /* ---------- إضاءة ---------- */
-  scene.add(new THREE.HemisphereLight(0xdfe6ff, 0x1a1208, 0.35));
-  const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(-14, 18, 22); scene.add(key);
-  const rim = new THREE.DirectionalLight(0xf2b45a, 3.2); rim.position.set(18, 6, -16); scene.add(rim);
-  const rim2 = new THREE.DirectionalLight(0x8fb4ff, 1.2); rim2.position.set(-18, -4, -12); scene.add(rim2);
+  scene.add(new THREE.HemisphereLight(0xdfe6ff, 0x1a1208, 0.25));
+  const key = new THREE.DirectionalLight(0xffffff, 1.8); key.position.set(-14, 18, 22); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xf2b45a, 2.4); rim.position.set(18, 6, -16); scene.add(rim);
+  const rim2 = new THREE.DirectionalLight(0x8fb4ff, 1.4); rim2.position.set(-18, -4, -12); scene.add(rim2);
 
-  /* ---------- خامات ---------- */
-  const tex = (w, h, draw, rep) => {
-    const c = document.createElement('canvas'); c.width = w; c.height = h;
-    draw(c.getContext('2d'), w, h);
-    const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    if (rep) t.repeat.set(rep[0], rep[1]);
-    return t;
-  };
-  const leather = tex(256, 256, (g, w, h) => {
-    g.fillStyle = '#808080'; g.fillRect(0, 0, w, h);
-    for (let i = 0; i < 2600; i++) {
-      const v = 90 + Math.random() * 90 | 0; g.fillStyle = `rgb(${v},${v},${v})`;
-      g.beginPath(); g.arc(Math.random() * w, Math.random() * h, 0.6 + Math.random() * 1.6, 0, 7); g.fill();
-    }
-  }, [3, 3]);
-  const ribs = tex(64, 8, (g, w, h) => {
-    for (let x = 0; x < w; x++) { const v = (Math.sin(x / w * Math.PI * 2 * 8) * 0.5 + 0.5) * 255 | 0; g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(x, 0, 1, h); }
-  }, [10, 1]);
+  /* ---------- المجسم (الوحدة = سم، الواجهة باتجاه +Z): كاميرا احترافية بدون أي شعار ---------- */
+  const { model, lens, M, add, LX, LY, FRONT, LENS_R } = buildCamera(renderer);
+  const LENS_FRONT_Z = 2.4 + FRONT;
 
-  const M = {
-    body: new THREE.MeshPhysicalMaterial({ color: 0x15161a, roughness: 0.62, metalness: 0.15, bumpMap: leather, bumpScale: 0.6, clearcoat: 0.08 }),
-    shell: new THREE.MeshPhysicalMaterial({ color: 0x1c1d22, roughness: 0.38, metalness: 0.35, clearcoat: 0.35, clearcoatRoughness: 0.4 }),
-    rubber: new THREE.MeshStandardMaterial({ color: 0x0d0d10, roughness: 0.92, metalness: 0, bumpMap: ribs, bumpScale: 1.2 }),
-    metal: new THREE.MeshStandardMaterial({ color: 0x9aa0aa, roughness: 0.28, metalness: 1 }),
-    dark: new THREE.MeshStandardMaterial({ color: 0x07070a, roughness: 0.5, metalness: 0.2 }),
-    gold: new THREE.MeshStandardMaterial({ color: 0xf2b45a, roughness: 0.25, metalness: 1 }),
-    screen: new THREE.MeshPhysicalMaterial({ color: 0x050608, roughness: 0.08, metalness: 0, clearcoat: 1 }),
-    glass: new THREE.MeshPhysicalMaterial({ color: 0x020308, roughness: 0.0, metalness: 0.0, clearcoat: 0.4, clearcoatRoughness: 0.0, iridescence: 1, iridescenceIOR: 1.7, iridescenceThicknessRange: [250, 700], envMapIntensity: 0.22, transparent: true, opacity: 0.4, depthWrite: false }),
-    inner: new THREE.MeshPhysicalMaterial({ color: 0x0c0a22, roughness: 0.12, metalness: 0.6, iridescence: 1, iridescenceIOR: 2.0, iridescenceThicknessRange: [300, 800], emissive: 0x1b0f3a, emissiveIntensity: 0.6, envMapIntensity: 1.4 }),
-    coat: new THREE.MeshBasicMaterial({ color: 0x7a5cff, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false }),
-    coat2: new THREE.MeshBasicMaterial({ color: 0x36e0b0, transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false }),
-    glint: new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false }),
-    red: new THREE.MeshStandardMaterial({ color: 0xc8463a, roughness: 0.4, emissive: 0x3a0806 })
-  };
-
-  /* ---------- المجسم (الوحدة = سم، الواجهة باتجاه +Z) ---------- */
-  const model = new THREE.Group();
-  const add = (geo, mat, x = 0, y = 0, z = 0, parent = model) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); parent.add(m); return m; };
-  const cylZ = (r1, r2, len, seg = 72, open = false) => { const g = new THREE.CylinderGeometry(r1, r2, len, seg, 1, open); g.rotateX(Math.PI / 2); return g; };
-
-  // الجسم
-  add(new RoundedBoxGeometry(12.6, 7.2, 3.8, 6, 0.55), M.body, 0.2, 0, 0);
-  // الإطار العلوي
-  add(new RoundedBoxGeometry(12.2, 0.9, 3.7, 4, 0.35), M.shell, 0.2, 3.35, 0);
-  // المقبض (يمين الكاميرا = يسار المشاهد من الأمام)
-  add(new RoundedBoxGeometry(3.1, 7.4, 3.0, 8, 1.2), M.body, -4.65, -0.05, 2.0);
-  // حدبة محدد الرؤية
-  const hump = new THREE.Shape();
-  hump.moveTo(-2.7, 0); hump.lineTo(2.7, 0); hump.lineTo(1.75, 2.0); hump.lineTo(-1.75, 2.0); hump.closePath();
-  const hg = new THREE.ExtrudeGeometry(hump, { depth: 3.2, bevelEnabled: true, bevelSize: 0.28, bevelThickness: 0.28, bevelSegments: 4, curveSegments: 8 });
-  hg.translate(0, 0, -1.6);
-  add(hg, M.shell, 0.9, 3.55, -0.1);
-  // كأس العين الخلفي
-  add(new RoundedBoxGeometry(3.4, 2.2, 1.4, 4, 0.5), M.rubber, 0.9, 4.6, -2.3);
-  add(new RoundedBoxGeometry(2.2, 1.2, 0.2, 2, 0.1), M.screen, 0.9, 4.6, -3.0);
-  // الأقراص العلوية
-  const dial = (x, z, r, h) => { add(cylZ(r, r, h).rotateX(-Math.PI / 2), M.metal, x, 3.8 + h / 2, z); add(cylZ(r * 0.82, r * 0.82, 0.04).rotateX(-Math.PI / 2), M.dark, x, 3.82 + h, z); };
-  dial(4.3, -0.6, 0.85, 0.55); dial(2.5, -0.9, 0.62, 0.45); dial(-3.0, -1.0, 0.7, 0.4);
-  // زر الالتقاط مع حلقة التشغيل
-  add(cylZ(0.62, 0.62, 0.35).rotateX(-Math.PI / 2), M.metal, -4.6, 3.85, 2.3);
-  add(cylZ(0.42, 0.42, 0.45).rotateX(-Math.PI / 2), M.shell, -4.6, 4.0, 2.3);
-  // قرص أمامي على المقبض
-  add(cylZ(0.75, 0.75, 0.35).rotateX(-Math.PI / 2), M.rubber, -4.6, 3.05, 3.1);
-  // نقطة حمراء صغيرة (زر التسجيل) خلفًا
-  add(cylZ(0.22, 0.22, 0.12), M.red, 5.1, 2.5, -1.95);
-  // الشاشة الخلفية وأزرار
-  add(new RoundedBoxGeometry(7.6, 4.8, 0.35, 3, 0.15), M.dark, 1.3, -0.6, -2.0);
-  add(new THREE.PlaneGeometry(7.0, 4.3).rotateY(Math.PI), M.screen, 1.3, -0.6, -2.19);
-  [[-3.6, 1.5], [-3.6, 0.2], [-3.6, -1.1], [-4.6, -2.3]].forEach(([x, y]) => add(cylZ(0.32, 0.32, 0.25), M.shell, x + 0.2, y, -2.0));
-  add(cylZ(0.95, 0.95, 0.3), M.metal, -4.0, -0.7, -1.95);
-  // عروات الحزام
-  [-6.1, 6.5].forEach(x => add(new THREE.TorusGeometry(0.35, 0.12, 8, 16), M.metal, x, 2.6, 0));
-  // قاعدة التركيب
-  const LX = 0.9, LY = -0.25;
-  add(cylZ(3.35, 3.35, 0.4), M.shell, LX, LY, 1.95);
-  add(cylZ(3.05, 3.05, 0.35), M.metal, LX, LY, 2.25);
-
-  // العدسة
-  const lens = new THREE.Group(); lens.position.set(LX, LY, 2.4); model.add(lens);
-  let z = 0;
-  const seg = (r1, r2, len, mat, open) => { add(cylZ(r1, r2, len, 72, open), mat, 0, 0, z + len / 2, lens); z += len; };
-  seg(3.15, 3.25, 0.7, M.shell);
-  seg(3.3, 3.3, 1.6, M.body);
-  seg(3.45, 3.45, 2.8, M.rubber);      // حلقة الزوم
-  seg(3.38, 3.38, 0.35, M.shell);
-  seg(3.4, 3.4, 0.12, M.gold);         // حلقة ذهبية بلون الهوية
-  seg(3.38, 3.38, 0.9, M.shell);
-  seg(3.48, 3.48, 1.5, M.rubber, true);      // حلقة التركيز
-  seg(3.5, 3.62, 0.9, M.shell, true);
-  // تجويف داخلي داكن خلف الزجاج
-  const tube = add(cylZ(3.0, 3.0, 2.6, 72, true), new THREE.MeshStandardMaterial({ color: 0x050507, roughness: 0.9, side: THREE.BackSide }), 0, 0, z - 1.3, lens);
-  add(new THREE.CircleGeometry(3.0, 64), M.dark, 0, 0, z - 2.55, lens);
-  const FRONT = z;
-  // واجهة العدسة: حافة + زجاج + طبقات داخلية
-  add(new THREE.TorusGeometry(3.42, 0.2, 16, 96), M.shell, 0, 0, FRONT, lens);
-  add(new THREE.RingGeometry(2.85, 3.45, 96), M.dark, 0, 0, FRONT + 0.01, lens);
-  const glass = add(new THREE.SphereGeometry(5.2, 64, 32, 0, Math.PI * 2, 0, 0.58), M.glass, 0, 0, FRONT - 5.35, lens);
-  glass.rotation.x = Math.PI / 2;
-  add(new THREE.CircleGeometry(2.6, 64), M.inner, 0, 0, FRONT - 1.4, lens);
-  add(new THREE.TorusGeometry(2.0, 0.07, 8, 96), M.metal, 0, 0, FRONT - 1.35, lens);
-  add(new THREE.TorusGeometry(1.2, 0.05, 8, 96), M.metal, 0, 0, FRONT - 1.38, lens);
-  add(new THREE.CircleGeometry(0.75, 48), M.dark, 0, 0, FRONT - 1.37, lens);
-  // انعكاسات طبقات الطلاء والوميض
-  add(new THREE.RingGeometry(1.55, 1.75, 96, 1, 0.4, 2.2), M.coat, 0, 0, FRONT - 0.6, lens);
-  add(new THREE.RingGeometry(0.95, 1.08, 96, 1, 3.4, 1.9), M.coat2, 0, 0, FRONT - 0.7, lens);
-  const gl = add(new THREE.CircleGeometry(0.42, 32), M.glint, -1.25, 1.2, FRONT - 0.25, lens); gl.scale.set(1.6, 0.55, 1); gl.rotation.z = 0.7;
-  add(new THREE.CircleGeometry(0.16, 24), M.glint, 1.1, -1.05, FRONT - 0.3, lens);
-  const LENS_R = 3.62, LENS_FRONT_Z = 2.4 + FRONT;
-
-  /* ---------- هوية إسماعيل على الكاميرا: الاسم والعدسة الذهبية بدل شعار الشركة المصنّعة ---------- */
+  /* ---------- الشاشة الخلفية ---------- */
   try {
-    const GOLD = '#f2b45a', SILVER = '#d7dae0';
+    const GOLD = '#f2b45a';
     const canvasTex = (w, h, draw) => {
       const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
       const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t;
     };
-    const decalMat = (map, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ map, transparent: true, roughness: 0.32, metalness: 0.55, polygonOffset: true, polygonOffsetFactor: -2, depthWrite: false }, o));
-    /* رسم فتحة العدسة (نفس شعار الموقع) بثقوب شفافة */
-    const aperture = (g, cx, cy, s, col) => {
-      const t = 0.6, r = (4 + 26 * t) * s, ph = (1 - t) * 35 * Math.PI / 180, R = 41 * s, V = [];
-      for (let i = 0; i < 6; i++) { const a = ph + i * Math.PI / 3 - Math.PI / 2; V.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }
-      g.save();
-      g.strokeStyle = col; g.lineWidth = 5 * s; g.beginPath(); g.arc(cx, cy, 46 * s, 0, 7); g.stroke();
-      g.fillStyle = col; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.fill();
-      g.globalCompositeOperation = 'destination-out';
-      g.beginPath(); V.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fill();
-      g.lineWidth = 3 * s; g.lineCap = 'round';
-      for (let i = 0; i < 6; i++) {
-        const [x, y] = V[i], n = V[(i + 1) % 6]; let dx = x - n[0], dy = y - n[1]; const L = Math.hypot(dx, dy); dx /= L; dy /= L;
-        const px = x - cx, py = y - cy, b = 2 * (px * dx + py * dy), c = px * px + py * py - R * R, k = (-b + Math.sqrt(b * b - 4 * c)) / 2;
-        g.beginPath(); g.moveTo(x, y); g.lineTo(x + dx * k, y + dy * k); g.stroke();
-      }
-      g.restore();
-    };
-
-    // اللوحة الأمامية فوق العدسة: العدسة الذهبية + ISMUEIL محفورة بالفضي
-    const plate = canvasTex(1024, 256, (g, w, h) => {
-      aperture(g, 118, h / 2, 1.9, GOLD);
-      g.fillStyle = SILVER; g.font = '700 132px "Helvetica Neue",Arial,sans-serif'; g.textBaseline = 'middle';
-      if ('letterSpacing' in g) g.letterSpacing = '14px';
-      g.fillText('ISMUEIL', 238, h / 2 + 6);
-    });
-    add(new THREE.PlaneGeometry(3.7, 0.925), decalMat(plate), 0.9, 4.5, 1.8);
-
-    // اسم صغير على المقبض
-    const grip = canvasTex(512, 128, (g, w, h) => {
-      g.fillStyle = GOLD; g.font = '700 64px "Helvetica Neue",Arial,sans-serif'; g.textBaseline = 'middle'; g.textAlign = 'center';
-      if ('letterSpacing' in g) g.letterSpacing = '10px';
-      g.fillText('OSMAN', w / 2, h / 2);
-    });
-    add(new THREE.PlaneGeometry(2.0, 0.5), decalMat(grip, { metalness: 0.8, roughness: 0.25 }), 5.0, 1.9, 1.91);
-
-    // غطاء ذهبي بشكل العدسة فوق قرص الأوضاع
-    const cap = canvasTex(256, 256, (g, w) => aperture(g, w / 2, w / 2, 2.6, GOLD));
-    const capM = add(new THREE.PlaneGeometry(1.25, 1.25), decalMat(cap, { metalness: 0.9, roughness: 0.22 }), 4.3, 4.39, -0.6);
-    capM.rotation.x = -Math.PI / 2;
-
-    // الحلقة الأمامية للعدسة: كتابة دائرية مثل العدسات الحقيقية
-    const ring = canvasTex(1024, 1024, (g, w) => {
-      const c = w / 2, ro = c, ri = c * 2.85 / 3.45, rt = c * 3.1 / 3.45;
-      g.fillStyle = '#08080b'; g.beginPath(); g.arc(c, c, ro, 0, 7); g.arc(c, c, ri, 0, 7, true); g.fill();
-      g.textBaseline = 'middle'; g.textAlign = 'center';
-      const write = (txt, start, col, size) => {
-        g.font = `600 ${size}px "Helvetica Neue",Arial,sans-serif`; g.fillStyle = col;
-        let a = start;
-        for (const ch of txt) {
-          const cw = g.measureText(ch).width + size * 0.18;
-          a += cw / 2 / rt;
-          g.save(); g.translate(c, c); g.rotate(a); g.translate(0, -rt); g.fillText(ch, 0, 0); g.restore();
-          a += cw / 2 / rt;
-        }
-        return a;
-      };
-      let a = write('ISMUEIL OSMAN', -1.55, GOLD, 42);
-      a = write('  ·  FILM · DESIGN · GROWTH', a, SILVER, 36);
-      write('35mm  1:1.4   Ø67', 1.65, SILVER, 36);
-    });
-    const ringMesh = lens.children.find(m => m.geometry && m.geometry.type === 'RingGeometry' && m.material === M.dark);
-    if (ringMesh) ringMesh.material = new THREE.MeshStandardMaterial({ map: ring, transparent: true, roughness: 0.55, metalness: 0.1 });
-
     // الشاشة الخلفية تعرض صورة من أعمالي مع واجهة الكاميرا
-    const scr = lens.parent.children.find(m => m.geometry && m.geometry.type === 'PlaneGeometry' && m.material === M.screen);
+    const scr = model.children.find(m => m.userData.scr);
     const img = new Image();
     img.onload = () => {
       const t = canvasTex(1024, 630, (g, w, h) => {
@@ -247,8 +78,8 @@ function init() {
   [...model.children].forEach(o => {
     let k = 'body';
     const p = o.position;
-    if (o === lens || (Math.abs(p.x - LX) < 0.01 && Math.abs(p.y - LY) < 0.01 && p.z > 1.8 && p.z < 2.4)) k = 'lens';
-    else if (p.y >= 3.3) k = 'top';
+    if (o === lens || (Math.abs(p.x - LX) < 0.01 && Math.abs(p.y - LY) < 0.01 && p.z > 1.5 && p.z < 2.5)) k = 'lens';
+    else if (p.y >= 3.2) k = 'top';
     else if (p.z <= -1.9 && p.y < 2.2) k = 'screen';
     parts[k].add(o);
   });
@@ -264,7 +95,7 @@ function init() {
   add(new RoundedBoxGeometry(2.1, 5.2, 2.3, 3, 0.3), M.dark, -4.6, -0.7, 0.7, parts.battery);
   add(new RoundedBoxGeometry(2.16, 0.5, 2.36, 2, 0.15), M.gold, -4.6, 1.2, 0.7, parts.battery);
   add(new RoundedBoxGeometry(0.9, 0.35, 0.9, 2, 0.1), M.metal, -4.6, 2.05, 0.7, parts.battery);
-  Object.values(parts).forEach(g => model.add(g));
+  Object.values(parts).forEach(g => { mergeStatic(g); model.add(g); });
   const PART_C = { lens: [LX, LY, 2.4 + FRONT * 0.55], sensor: [LX, LY, 1.2], top: [0.9, 4.4, 0], screen: [1.3, -0.6, -2.2], card: [4.2, -1.3, -0.3], battery: [-4.6, -0.6, 0.7] };
 
   // توسيط المجسم حول مركزه
@@ -538,4 +369,174 @@ function init() {
     } };   /* الفلاش يطلقه app.js بعد ما يقفل التركيز على الاسم */
   requestAnimationFrame(loop);
   document.documentElement.classList.add('cam3d-on');
+}
+
+/* استوديو إضاءة: لوحات ناعمة تعطي لمعات طويلة مثل تصوير المنتجات */
+function studioEnv() {
+  const s = new THREE.Scene(); s.background = new THREE.Color(0x07070a);
+  const p = (x, y, z, w, h, c, k) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };
+  p(0, 9, 1, 11, 5, 0xffffff, 7); p(-10, 3, 5, 2.2, 11, 0xfff2e2, 9); p(9, 2, 6, 1.3, 10, 0xffffff, 7); p(10, 1, -6, 5, 8, 0xffb45a, 4.5); p(-9, 0, -7, 5, 8, 0x7fa4ff, 4);
+  p(0, -9, 0, 14, 14, 0x2a2440, .8); p(0, 3, 12, 9, 2, 0xffffff, 1.6);
+  return s;
+}
+function buildCamera(renderer) {
+  const AN = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  const cvs = (w, h, draw, srgb) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = AN; return t; };
+  const rep = (t, x, y) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(x, y); return t; };
+  let sd = 11; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  // حبيبات الجلد: خلايا صغيرة متلاصقة قابلة للتكرار
+  const S = 256, seeds = [], G = 20; for (let i = 0; i < G; i++) for (let j = 0; j < G; j++) seeds.push([(i + .15 + rnd() * .7) / G * S, (j + .15 + rnd() * .7) / G * S]);
+  const leather = rep(cvs(S, S, g => { const im = g.createImageData(S, S), cs = S / G;
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { let a = 1e9, b = 1e9; const ci = x / cs | 0, cj = y / cs | 0;
+      for (let u = -1; u < 2; u++) for (let v = -1; v < 2; v++) { const q = seeds[((ci + u + G) % G) * G + (cj + v + G) % G]; let dx = Math.abs(x - q[0]), dy = Math.abs(y - q[1]); dx = Math.min(dx, S - dx); dy = Math.min(dy, S - dy); const d = dx * dx + dy * dy; if (d < a) { b = a; a = d; } else if (d < b) b = d; }
+      const v = Math.min(255, 40 + (Math.sqrt(b) - Math.sqrt(a)) * 34), k = (y * S + x) * 4; im.data[k] = im.data[k + 1] = im.data[k + 2] = v; im.data[k + 3] = 255; }
+    g.putImageData(im, 0, 0); }), .85, .85);
+  const grain = rep(cvs(256, 256, g => { const im = g.createImageData(256, 256); for (let i = 0; i < im.data.length; i += 4) { const v = 105 + rnd() * 70; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } g.putImageData(im, 0, 0); }), .55, .55);
+  const grainL = grain.clone(); grainL.repeat.set(10, 2); grainL.needsUpdate = true;
+  const P = o => new THREE.MeshPhysicalMaterial(o), D = o => new THREE.MeshStandardMaterial(o);
+  const M = {
+    body: P({ color: 0x121214, roughness: .66, metalness: 0, bumpMap: leather, bumpScale: .9, clearcoat: .12, clearcoatRoughness: .55 }),
+    shell: P({ color: 0x1e1f23, roughness: .46, metalness: .45, bumpMap: grain, bumpScale: .45, clearcoat: .15, clearcoatRoughness: .5 }),
+    barrel: P({ color: 0x121316, roughness: .44, metalness: .55, bumpMap: grainL, bumpScale: .35, clearcoat: .12, clearcoatRoughness: .45 }),
+    rubber: D({ color: 0x0b0b0c, roughness: .82, metalness: 0 }),
+    metal: D({ color: 0xc6c9ce, roughness: .24, metalness: 1 }),
+    steel: D({ color: 0x55585e, roughness: .34, metalness: 1 }),
+    dark: D({ color: 0x050506, roughness: .6, metalness: .2 }),
+    gold: D({ color: 0xf2b45a, roughness: .22, metalness: 1 }),
+    screen: P({ color: 0x050608, roughness: .06, metalness: 0, clearcoat: 1 }),
+    red: D({ color: 0xc02a20, roughness: .4, emissive: 0x2a0503 }),
+    orange: D({ color: 0xe07a1e, roughness: .45 }),
+    lamp: P({ color: 0x3a1206, roughness: .08, clearcoat: 1 })
+  };
+  const model = new THREE.Group();
+  const add = (geo, mat, x = 0, y = 0, z = 0, parent = model) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); parent.add(m); return m; };
+  const cylZ = (r1, r2, len, seg = 64, open = false) => { const g = new THREE.CylinderGeometry(r1, r2, len, seg, 1, open); g.rotateX(Math.PI / 2); return g; };
+  const rr = (x0, y0, x1, y1, r) => { const s = new THREE.Shape(); s.moveTo(x0 + r, y0); s.lineTo(x1 - r, y0); s.quadraticCurveTo(x1, y0, x1, y0 + r); s.lineTo(x1, y1 - r); s.quadraticCurveTo(x1, y1, x1 - r, y1); s.lineTo(x0 + r, y1); s.quadraticCurveTo(x0, y1, x0, y1 - r); s.lineTo(x0, y0 + r); s.quadraticCurveTo(x0, y0, x0 + r, y0); return s; };
+  const ext = (s, d, b, seg = 5) => { const g = new THREE.ExtrudeGeometry(s, { depth: d - 2 * b, bevelEnabled: true, bevelSize: b, bevelThickness: b, bevelOffset: -b, bevelSegments: seg, curveSegments: 14 }); g.translate(0, 0, b - d / 2); return g; };
+  // حلقة بحواف مشطوفة على محور العدسة
+  const ring = (r1, r2, z0, z1, ch = .05, seg = 128) => { const e = .006, g = new THREE.LatheGeometry([[r1 - ch, z0], [r1 - e, z0 + ch - e], [r1, z0 + ch + e], [r2, z1 - ch - e], [r2 - e, z1 - ch + e], [r2 - ch, z1]].map(p => new THREE.Vector2(...p)), seg); g.rotateX(Math.PI / 2); return g; };
+  const teeth = (r, h, n, d) => { const s = new THREE.Shape(); for (let i = 0; i < n * 4; i++) { const a = i / (n * 4) * Math.PI * 2, q = r - ((i % 4) < 2 ? 0 : d); i ? s.lineTo(Math.cos(a) * q, Math.sin(a) * q) : s.moveTo(q, 0); } s.closePath(); const g = new THREE.ExtrudeGeometry(s, { depth: h - .08, bevelEnabled: true, bevelSize: .04, bevelThickness: .04, bevelOffset: -.04, bevelSegments: 2 }); g.translate(0, 0, .04); g.rotateX(-Math.PI / 2); return g; };
+  const cylY = (r1, r2, h, seg = 56) => new THREE.CylinderGeometry(r1, r2, h, seg);
+  const label = (w, h, px, draw, x, y, z, rot, parent = model) => { const t = cvs(Math.round(w * px), Math.round(h * px), draw, true); const m = add(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: .5, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }), x, y, z, parent); if (rot) m.rotation.set(...rot); return m; };
+  const F = (g, s, w = 600) => { g.font = `${w} ${s}px "Helvetica Neue",Arial,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#d9dade'; };
+
+const aperture = (g, cx, cy, s, col) => {
+    const t = 0.6, r = (4 + 26 * t) * s, ph = (1 - t) * 35 * Math.PI / 180, R = 41 * s, V = [];
+    for (let i = 0; i < 6; i++) { const a = ph + i * Math.PI / 3 - Math.PI / 2; V.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }
+    g.save();
+    g.strokeStyle = col; g.lineWidth = 5 * s; g.beginPath(); g.arc(cx, cy, 46 * s, 0, 7); g.stroke();
+    g.fillStyle = col; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.fill();
+    g.globalCompositeOperation = 'destination-out';
+    g.beginPath(); V.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fill();
+    g.lineWidth = 3 * s; g.lineCap = 'round';
+    for (let i = 0; i < 6; i++) {
+      const [x, y] = V[i], n = V[(i + 1) % 6]; let dx = x - n[0], dy = y - n[1]; const L = Math.hypot(dx, dy); dx /= L; dy /= L;
+      const px = x - cx, py = y - cy, b = 2 * (px * dx + py * dy), c = px * px + py * py - R * R, k = (-b + Math.sqrt(b * b - 4 * c)) / 2;
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x + dx * k, y + dy * k); g.stroke();
+    }
+    g.restore();
+  };
+  /* ---------- الجسم ---------- */
+  const sil = new THREE.Shape(); sil.moveTo(-5.7, -3.75); sil.lineTo(6.2, -3.75); sil.quadraticCurveTo(6.75, -3.75, 6.75, -3.2); sil.lineTo(6.75, 2.5); sil.quadraticCurveTo(6.75, 3.3, 5.9, 3.42); sil.lineTo(3.4, 3.55); sil.lineTo(-2.4, 3.55); sil.lineTo(-5.6, 3.2); sil.quadraticCurveTo(-6.3, 3.1, -6.3, 2.4); sil.lineTo(-6.3, -3.2); sil.quadraticCurveTo(-6.3, -3.75, -5.7, -3.75);
+  add(ext(sil, 3.7, .32, 7), M.shell, 0, 0, 0);
+  add(ext(rr(-6.34, -3.05, 6.79, 2.05, .3), 3.8, .3, 6), M.body, 0, 0, 0);
+  // المقبض: مقطع مريح لليد
+  const gs = new THREE.Shape(); gs.moveTo(-6.32, -.6); gs.bezierCurveTo(-6.5, -1.7, -6.75, -2.6, -6.4, -3.35); gs.bezierCurveTo(-6.05, -4.05, -5.2, -4.2, -4.55, -4.0); gs.bezierCurveTo(-3.7, -3.75, -3.75, -3.0, -3.5, -2.45); gs.bezierCurveTo(-3.3, -2.0, -2.95, -1.9, -2.75, -1.6); gs.lineTo(-2.75, -.6); gs.closePath();
+  const gg = ext(gs, 6.35, .3, 7); gg.rotateX(-Math.PI / 2); add(gg, M.body, 0, -.62, 0);
+  const gt = ext(gs, .95, .3, 7); gt.rotateX(-Math.PI / 2); add(gt, M.shell, 0, 2.86, 0);
+  const gb = ext(gs, .5, .2, 5); gb.rotateX(-Math.PI / 2); add(gb, M.shell, 0, -3.5, 0);
+  // حدبة محدد الرؤية
+  const hs = new THREE.Shape(); hs.moveTo(-2.55, 0); hs.bezierCurveTo(-2.1, .25, -1.95, .9, -1.7, 1.45); hs.quadraticCurveTo(-1.55, 1.75, -1.15, 1.78); hs.lineTo(1.15, 1.78); hs.quadraticCurveTo(1.55, 1.75, 1.7, 1.45); hs.bezierCurveTo(1.95, .9, 2.1, .25, 2.55, 0); hs.closePath();
+  add(ext(hs, 4.5, .3, 7), M.shell, .9, 3.38, -.15);
+  add(ext(rr(-1.25, -.42, 1.25, .42, .2), .12, .05, 3), M.dark, .9, 4.12, 2.08);
+  // شعار إسماعيل: العدسة الذهبية والاسم
+  label(2.3, .6, 420, (g, w, h) => { aperture(g, h * .5, h / 2, h / 2 / 52, '#f2b45a'); F(g, 150, 700); g.fillStyle = '#eceded'; g.textAlign = 'left'; if ('letterSpacing' in g) g.letterSpacing = '12px'; g.fillText('ISMUEIL', h * 1.12, h / 2 + 8); }, .92, 4.12, 2.155).material.metalness = .35;
+  // منزلق الفلاش
+  add(new RoundedBoxGeometry(2.1, .1, 2.0, 2, .04), M.dark, .9, 5.17, -.5);
+  [-1, 1].forEach(s => { add(new RoundedBoxGeometry(.16, .26, 1.9, 2, .04), M.steel, .9 + s * .98, 5.27, -.5); add(new RoundedBoxGeometry(.34, .07, 1.9, 2, .03), M.steel, .9 + s * .86, 5.4, -.5); });
+  [[0, -.2], [-.3, -1], [0, -1], [.3, -1]].forEach(([x, z]) => add(cylY(.07, .07, .04, 16), M.gold, .9 + x, 5.24, z));
+  // فتحات المايك
+  [-1, 1].forEach(s => { for (let i = 0; i < 9; i++) add(cylY(.045, .045, .03, 10), M.dark, .9 + s * 1.27 + (i % 3 - 1) * .13 * .9, 5.15, .95 + (i / 3 | 0) * .14); });
+  // كأس العين
+  add(ext(rr(-1.75, -1.0, 1.75, 1.0, .5), 1.1, .35, 7), M.rubber, .9, 4.42, -2.65); add(ext(rr(-1.2, -.62, 1.2, .62, .28), .1, .03, 2), M.screen, .9, 4.42, -3.2);
+  // الأقراص العلوية
+  const TOP = 3.5;
+  add(cylY(.98, 1.02, .16), M.shell, -2.95, TOP + .08, -.65); add(teeth(.88, .62, 44, .05), M.steel, -2.95, TOP + .14, -.65);
+  label(1.66, 1.66, 154, (g, w) => { g.fillStyle = '#0b0b0d'; g.beginPath(); g.arc(w / 2, w / 2, w * .47, 0, 7); g.fill(); F(g, 34, 700); ['M', 'S', 'A', 'P', 'AUTO', '1', '2', '3', 'S&Q', '▶▶'].forEach((t, i) => { g.save(); g.translate(w / 2, w / 2); g.rotate(i / 10 * Math.PI * 2); g.fillStyle = t === 'AUTO' ? '#7fc77a' : i > 4 && i < 8 ? '#f2b45a' : '#e3e4e8'; g.font = `700 ${t.length > 2 ? 21 : 34}px "Helvetica Neue",Arial,sans-serif`; g.fillText(t, 0, -w * .36); g.restore(); }); g.strokeStyle = '#2b2c31'; g.lineWidth = 3; g.beginPath(); g.arc(w / 2, w / 2, w * .2, 0, 7); g.stroke(); }, -2.95, TOP + .775, -.65, [-Math.PI / 2, 0, 0]);
+  add(teeth(.7, .5, 40, .045), M.steel, 4.75, TOP - .12, -.75); add(cylY(.52, .55, .05), M.shell, 4.75, TOP + .4, -.75);
+  add(teeth(.62, .4, 36, .045), M.steel, -5.15, TOP - .25, -1.15); add(cylY(.46, .5, .05), M.shell, -5.15, TOP + .17, -1.15);
+  [[-3.95, .55, 'C1'], [-3.2, .75, 'C2']].forEach(([x, z, t]) => { add(cylY(.24, .26, .14, 32), M.steel, x, TOP - .02, z); label(.4, .2, 200, (g, w, h) => { F(g, 26); g.fillText(t, w / 2, h / 2); }, x, TOP + .02, z - .44, [-Math.PI / 2, 0, 0]); });
+  add(cylY(.19, .21, .12, 32), M.red, 3.55, TOP + .04, -.2);
+  // زر الالتقاط على منصة مائلة
+  const sh = new THREE.Group(); sh.position.set(-5.05, 3.34, 2.65); sh.rotation.x = .2; model.add(sh); sh.userData.k = 'top';
+  add(cylY(.72, .78, .16), M.shell, 0, .04, 0, sh); add(teeth(.64, .2, 34, .04), M.steel, 0, .1, 0, sh); add(new RoundedBoxGeometry(.2, .16, .5, 2, .06), M.steel, 0, .2, .74, sh); add(cylY(.37, .4, .22), M.metal, 0, .33, 0, sh); add(new THREE.SphereGeometry(.9, 32, 8, 0, 7, 0, .4).translate(0, -.44, 0), M.metal, 0, 0.02, 0, sh);
+  label(.7, .2, 200, (g, w, h) => { F(g, 24); g.fillText('OFF  ON', w / 2, h / 2); }, .0, .13, -.92, [-Math.PI / 2, 0, 0], sh);
+  // قرص أمامي داخل المقبض
+  add(teeth(.56, .3, 34, .045), M.steel, -4.9, 2.2, 3.55);
+  // لمبة التركيز
+  add(cylZ(.24, .24, .1, 32), M.steel, -2.6, 2.75, 1.86); add(cylZ(.18, .18, .1, 32), M.lamp, -2.6, 2.75, 1.89);
+  /* الجهة الجانبية: أغطية المنافذ */
+  [[1.05, 1.35, 'MIC'], [-.45, 1.35, 'USB-C'], [-2.0, 1.45, 'HDMI']].forEach(([y, h, t]) => { add(new RoundedBoxGeometry(.05, h + .1, 2.35, 2, .02), M.dark, 6.785, y, -.15); add(new RoundedBoxGeometry(.13, h, 2.24, 4, .06), M.rubber, 6.8, y, -.15); add(new RoundedBoxGeometry(.1, .1, .7, 2, .04), M.rubber, 6.88, y - h / 2 + .16, -.15);
+    label(1.3, .3, 170, (g, w, hh) => { F(g, 30); g.fillStyle = 'rgba(205,207,213,.8)'; g.fillText(t, w / 2, hh / 2); }, 6.872, y + .12, -.15, [0, Math.PI / 2, 0]); });
+  // باب البطاقة جهة المقبض
+  add(new RoundedBoxGeometry(.08, 4.2, 1.7, 3, .035), M.shell, -6.36, -.5, -.75); for (let i = 0; i < 6; i++) add(new RoundedBoxGeometry(.06, .05, .6, 1, .02), M.steel, -6.41, -1.6 - i * .11, -.8);
+  // عروات الحزام: مسمار وحلقة مثلثة
+  [[-6.3, 2.55, -1], [6.75, 2.62, 1]].forEach(([x, y, s]) => { const p = cylY(.2, .24, .3, 24); p.rotateZ(Math.PI / 2); add(p, M.steel, x + s * .12, y, .45); const c = new THREE.CatmullRomCurve3([[0, .16, 0], [.12, -.35, .42], [.12, -.52, 0], [.12, -.35, -.42]].map(v => new THREE.Vector3(v[0] * s, v[1], v[2])), true, 'catmullrom', .25); add(new THREE.TubeGeometry(c, 60, .055, 10, true), M.metal, x + s * .24, y, .45); });
+  /* الظهر */
+  add(ext(rr(-3.75, -2.5, 3.75, 2.5, .25), .4, .1, 4), M.shell, 2.35, -.62, -1.98);
+  add(new THREE.PlaneGeometry(6.9, 4.45).rotateY(Math.PI), M.screen, 2.35, -.62, -2.19); model.children[model.children.length - 1].userData.scr = 1;
+  const th = ext(rr(-.8, -1.0, .8, 1.0, .5), .7, .3, 6); const tm = add(th, M.body, -5.1, 1.35, -2.0); tm.rotation.z = -.12;
+  [[-2.55, 2.4], [-3.4, 2.4], [-2.5, 1.3], [-2.3, -2.6], [-4.75, -2.6]].forEach(([x, y]) => add(ring(.25, .23, 0, .16, .04, 36).rotateY(Math.PI), M.steel, x, y, -1.88));
+  add(ring(.3, .3, 0, .34, .07, 36).rotateY(Math.PI), M.rubber, -3.45, 1.3, -1.86);
+  const wh = teeth(.98, .22, 60, .035); wh.rotateX(-Math.PI / 2); add(wh, M.steel, -3.55, -.75, -1.9); add(cylZ(.72, .72, .06, 48), M.shell, -3.55, -.75, -2.13); add(cylZ(.32, .32, .1, 36), M.steel, -3.55, -.75, -2.16);
+  // القاعدة
+  add(cylY(1.15, 1.15, .08), M.steel, .9, -3.78, 0); add(cylY(.32, .32, .1, 32), M.dark, .9, -3.79, 0);
+
+  /* ---------- قاعدة التركيب ---------- */
+  const LX = .9, LY = -.25;
+  add(ring(3.62, 3.5, 0, .55, .14), M.shell, LX, LY, 1.62); add(ring(3.2, 3.2, 0, .36, .05), M.metal, LX, LY, 2.06);
+  const rb = ring(.42, .4, 0, .5, .08, 40); add(rb, M.steel, 4.75, -1.75, 1.85);
+  add(cylZ(.1, .1, .04, 20), M.gold, LX - 2.4, LY + 2.55, 2.18);
+
+  /* ---------- العدسة ---------- */
+  const lens = new THREE.Group(); lens.position.set(LX, LY, 2.4); model.add(lens);
+  const L = (r1, r2, a, b, m, ch) => add(ring(r1, r2, a, b, ch), m, 0, 0, 0, lens), FRONT = 8.87;
+  L(2.98, 2.98, -.05, .2, M.metal); L(3.1, 3.26, .15, .95, M.barrel, .06); L(3.18, 3.18, .9, 1.0, M.dark, .01);
+  L(3.33, 3.33, .98, 2.2, M.barrel, .07); L(3.18, 3.18, 2.15, 2.28, M.dark, .01);
+  L(3.28, 3.28, 2.25, 4.35, M.barrel, .06); L(3.18, 3.18, 4.3, 4.44, M.dark, .01);
+  L(3.36, 3.36, 4.42, 7.05, M.rubber, .08); L(3.2, 3.2, 7.0, 7.12, M.dark, .01);
+  L(3.36, 3.36, 7.1, 7.42, M.barrel, .04); L(3.385, 3.385, 7.42, 7.54, M.gold, .02); L(3.36, 3.6, 7.54, FRONT, M.barrel, .07);
+  const ribs = (n, w, h, len, r, z, mat) => { const im = new THREE.InstancedMesh(new RoundedBoxGeometry(w, h, len, 2, Math.min(w, h) * .4), mat, n), m = new THREE.Matrix4(), q = new THREE.Quaternion(), ax = new THREE.Vector3(0, 0, 1), o = new THREE.Vector3(1, 1, 1); for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; q.setFromAxisAngle(ax, a - Math.PI / 2); m.compose(new THREE.Vector3(Math.cos(a) * r, Math.sin(a) * r, z), q, o); im.setMatrixAt(i, m); } im.computeBoundingSphere(); lens.add(im); };
+  ribs(104, .125, .13, 2.32, 3.4, 5.735, M.rubber); ribs(120, .09, .07, .3, 3.345, 2.0, M.barrel);
+  // كتابات محفورة حول العدسة (أعلى العدسة عند منتصف الصورة)
+  const wrap = (r, z0, z1, draw) => { const t = cvs(4096, Math.round(4096 * (z1 - z0) / (2 * Math.PI * r)), draw, true); const g = new THREE.CylinderGeometry(r, r, z1 - z0, 128, 1, true); g.rotateX(Math.PI / 2); add(g, new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: .5, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }), 0, 0, (z0 + z1) / 2, lens); };
+  wrap(3.338, 1.02, 1.85, (g, w, h) => { F(g, 74, 700); ['16', '11', '8', '5.6', '4', '2.8', '2', '1.4', 'A'].forEach((t, i) => { const x = w / 2 + (i - 4) * 178; g.fillStyle = t === 'A' ? '#f2b45a' : '#e6e7ea'; g.fillText(t, x, h * .55); g.fillRect(x - 3, h * .02, 6, 22); if (i < 8) { g.fillStyle = '#8c8e95'; g.fillRect(x + 57, h * .02, 4, 14); g.fillRect(x + 116, h * .02, 4, 14); } }); });
+  wrap(3.288, 2.4, 4.2, (g, w, h) => { F(g, 62, 600); g.fillText('35mm   F1.4', w / 2, h * .62); g.fillStyle = '#e6e7ea'; g.fillRect(w / 2 - 3, h - 46, 6, 46); F(g, 40); g.fillStyle = '#aeb0b7'; g.fillText('0.27m / 0.89ft – ∞', w * .5, h * .3); F(g, 44, 700); g.fillText('AF', w * .25 + 150, h * .34); g.fillText('MF', w * .25 + 150, h * .68); g.fillText('FOCUS', w * .25, h * .08 + 14); });
+  // مفتاح AF/MF وزر تثبيت التركيز على الجنب
+  add(new RoundedBoxGeometry(.12, .62, 1.05, 3, .05), M.dark, 3.27, 0, 3.3, lens); add(new RoundedBoxGeometry(.2, .42, .42, 3, .07), M.steel, 3.33, 0, 3.52, lens);
+  const fb = cylY(.34, .38, .16, 40); add(fb, M.steel, 0, 3.32, 3.3, lens).rotation.z = 0; lens.children[lens.children.length - 1].position.set(-2.33, 2.33, 3.3); lens.children[lens.children.length - 1].rotation.z = Math.PI / 4;
+  /* واجهة العدسة */
+  add(new THREE.TorusGeometry(3.47, .13, 20, 128), M.barrel, 0, 0, FRONT, lens);
+  const thr = []; for (let i = 0; i < 9; i++) { thr.push([3.34 - (i % 2) * .05, FRONT - .04 - i * .06]); } const tg = new THREE.LatheGeometry(thr.map(p => new THREE.Vector2(...p)), 128); tg.rotateX(Math.PI / 2); add(tg, D({ color: 0x0a0a0c, roughness: .45, metalness: .5, side: THREE.DoubleSide }), 0, 0, 0, lens);
+  const rt = cvs(1024, 1024, (g, w) => { const c = w / 2, R3 = 3.32, k = c / R3; g.fillStyle = '#08080a'; g.beginPath(); g.arc(c, c, c, 0, 7); g.arc(c, c, 2.62 * k, 0, 7, true); g.fill(); const r = 2.95 * k; const wr = (t, a0, col, s) => { F(g, s); g.fillStyle = col; let a = a0; for (const ch of t) { const d = (g.measureText(ch).width + s * .2) / 2 / r; a += d; g.save(); g.translate(c, c); g.rotate(a); g.fillText(ch, 0, -r); g.restore(); a += d; } }; wr('ISMUEIL', -.86, '#f2b45a', 46); wr('35mm  F1.4', .02, '#e6e7ea', 46); wr('Ø67  ·  0.27m / 0.89ft', 2.55, '#a9abb2', 34); }, true);
+  add(new THREE.RingGeometry(2.62, 3.32, 128), new THREE.MeshStandardMaterial({ map: rt, roughness: .5, metalness: .25 }), 0, 0, FRONT - .5, lens);
+  const uvF = lens.children[lens.children.length - 1].geometry; { const p = uvF.attributes.position, u = uvF.attributes.uv; for (let i = 0; i < p.count; i++) u.setXY(i, p.getX(i) / 6.64 + .5, p.getY(i) / 6.64 + .5); }
+  // مخروط داخلي بحلقات مانعة للانعكاس
+  const cn = [[2.64, FRONT - .5], [2.6, FRONT - .75]]; for (let i = 0; i < 8; i++) { const r = 2.5 - i * .13, z = FRONT - .95 - i * .2; cn.push([r, z], [r - .09, z]); } const cg = new THREE.LatheGeometry(cn.map(p => new THREE.Vector2(...p)), 96); cg.rotateX(Math.PI / 2); add(cg, D({ color: 0x0b0b10, roughness: .55, metalness: .3, side: THREE.DoubleSide }), 0, 0, 0, lens);
+  // عناصر زجاجية بطلاء متعدد الطبقات
+  const el = (r, bulge, z, o) => { const R = (r * r + bulge * bulge) / (2 * bulge), g = new THREE.SphereGeometry(R, 64, 20, 0, Math.PI * 2, 0, Math.asin(Math.min(1, r / R))); g.translate(0, -R, 0); g.rotateX(Math.PI / 2); const m = add(g, P(Object.assign({ color: 0x000000, roughness: 0, metalness: 0, clearcoat: 1, clearcoatRoughness: 0, iridescence: 1, iridescenceIOR: 1.9, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, envMapIntensity: 1 }, o)), 0, 0, z, lens); return m; };
+  el(1.5, .3, FRONT - 1.95, { iridescenceThicknessRange: [420, 420], specularColor: new THREE.Color(.35, 1, .75), opacity: 1 }).renderOrder = 1;
+  el(2.05, .42, FRONT - 1.35, { iridescenceThicknessRange: [300, 300], specularColor: new THREE.Color(.95, .5, 1), opacity: 1 }).renderOrder = 2;
+  el(2.6, .5, FRONT - .42, { iridescenceThicknessRange: [520, 520], specularColor: new THREE.Color(.55, .65, 1), opacity: 1 }).renderOrder = 3;
+  // فتحة العدسة: تسع شفرات
+  const bN = 9, bR = 1.55, br = .8, bm = D({ color: 0x1b1b20, roughness: .4, metalness: .85, side: THREE.DoubleSide });
+  for (let i = 0; i < bN; i++) { const a = i / bN * Math.PI * 2, b = (i + 1) / bN * Math.PI * 2, s = new THREE.Shape(); s.moveTo(Math.cos(a) * br, Math.sin(a) * br); s.lineTo(Math.cos(b) * br, Math.sin(b) * br); s.lineTo(Math.cos(b + .9) * bR, Math.sin(b + .9) * bR); s.absarc(0, 0, bR, b + .9, a + .9, true); s.closePath(); add(new THREE.ShapeGeometry(s), bm, 0, 0, FRONT - 2.5, lens).rotation.set(.05 * Math.sin(a), .05 * Math.cos(a), 0); }
+  add(new THREE.CircleGeometry(1.6, 48), new THREE.MeshBasicMaterial({ color: 0x020206 }), 0, 0, FRONT - 2.62, lens);
+  return { model, lens, M, add, LX, LY, FRONT, LENS_R: 3.6 };
+}
+/* دمج القطع الساكنة حسب الخامة لتقليل أوامر الرسم */
+function mergeStatic(group) {
+  group.updateMatrixWorld(true); const inv = group.matrixWorld.clone().invert(), by = new Map(), rm = [];
+  group.traverse(o => { if (!o.isMesh || o.isInstancedMesh || o.userData.scr || o.material.transparent) return; const g = (o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone()); g.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld)); for (const k in g.attributes) if (!['position', 'normal', 'uv'].includes(k)) g.deleteAttribute(k); g.clearGroups(); if (!by.has(o.material)) by.set(o.material, []); by.get(o.material).push(g); rm.push(o); });
+  rm.forEach(o => o.parent.remove(o)); by.forEach((l, m) => group.add(new THREE.Mesh(mergeGeometries(l), m)));
 }
