@@ -70,3 +70,16 @@ a.osx-b1,.flm a.g,a.hx-b1,a.btn.tag-btn[href="/work/"]{background:linear-gradien
 #services .svx-c img{filter:none}
 #services .svx-c::after{background:linear-gradient(180deg,rgba(6,5,14,0) 34%,rgba(6,5,14,.62) 58%,rgba(6,5,14,.94) 82%)}
 #services .svx-c:hover img,#services .svx-c:focus-within img{filter:brightness(1.06)}
+.svx-lk{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.9rem}
+.svx-lk a{display:inline-flex;align-items:center;min-height:2.3rem;padding:.2rem .85rem;border-radius:99px;font-size:.85rem;font-weight:700;color:#ffe2a8;background:rgba(242,180,90,.13);border:1px solid rgba(242,180,90,.42);text-decoration:none;transition:background .25s,color .25s}
+.svx-lk a:hover,.svx-lk a:focus-visible{background:#f2b45a;color:#160f05}
+/* الكاميرا المفككة: بطاقة القطعة النشطة فقط */
+.cam3d-on .ins-live .ins-list li:not(.act)>span{opacity:0}
+.cam3d-on .ins-live .ins-list li>span{transition:opacity .35s;background:rgba(12,9,26,.93)}
+/* خروج مشهد العدسة ونهاية الواجهة بدون حواف مقصوصة */
+.tp-ring{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:12;border-radius:50%;opacity:0;pointer-events:none;box-sizing:border-box;padding:7px;background:conic-gradient(from 210deg,#ffe9b8,#d9942f 18%,#8f5a17 34%,#f7c974 52%,#fff3d2 64%,#c98527 82%,#ffe9b8);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+#hero{background:none}
+#hero{-webkit-mask-image:linear-gradient(#000 76%,rgba(0,0,0,.6) 90%,transparent);mask-image:linear-gradient(#000 76%,rgba(0,0,0,.6) 90%,transparent)}
+#hero .hx-down{bottom:3.4rem}
+/* دعوة مشاهدة الفيديو بالصوت على الجوال */
+@media(max-width:899px){.osx .osx-dn{display:flex;bottom:1.1rem;color:#ffe2a8;font-weight:700}#services .svx-c{min-height:30rem}}

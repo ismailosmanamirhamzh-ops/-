@@ -82,3 +82,16 @@
   /* لمسة: كل ما يضغط الزائر يعيد الفوكس القفل */
   hero.addEventListener('pointerdown',function(){af.classList.remove('lock');void af.offsetWidth;af.classList.add('lock')});
 })();
+
+/* خروج مشهد العدسة: تتقفل إلى دائرة كاملة بإطار ذهبي بدل خط مقصوص */
+(function(){
+  var sec=document.getElementById('top'),st=sec&&sec.querySelector('.sticky');if(!st)return;
+  var ring=document.createElement('i');ring.className='tp-ring';ring.setAttribute('aria-hidden','true');st.appendChild(ring);
+  var last=-1,tick=false;
+  function run(){tick=false;var h=innerHeight,w=st.clientWidth,b=sec.getBoundingClientRect().bottom,q=Math.min(1,Math.max(0,(h*1.34-b)/(h*.36)));
+    if(q===last)return;last=q;
+    if(!q){st.style.webkitMaskImage=st.style.maskImage='';ring.style.opacity=0;return}
+    var e=1-Math.pow(1-q,2.2),R0=Math.hypot(w,h)/2+20,R1=Math.min(w,h)*.465,R=R0+(R1-R0)*e,m='radial-gradient(circle at 50% 50%,#000 '+(R-1)+'px,transparent '+R+'px)';
+    st.style.webkitMaskImage=st.style.maskImage=m;ring.style.width=ring.style.height=2*R+'px';ring.style.opacity=Math.min(1,q*1.6)}
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(run)}},{passive:true});addEventListener('resize',function(){last=-1;run()});run();
+})();

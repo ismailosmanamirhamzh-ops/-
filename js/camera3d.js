@@ -78,7 +78,8 @@ function init() {
   [...model.children].forEach(o => {
     let k = 'body';
     const p = o.position;
-    if (o === lens || (Math.abs(p.x - LX) < 0.01 && Math.abs(p.y - LY) < 0.01 && p.z > 1.5 && p.z < 2.5)) k = 'lens';
+    if (o.userData.k) k = o.userData.k;
+    else if (o === lens || (Math.abs(p.x - LX) < 0.01 && Math.abs(p.y - LY) < 0.01 && p.z > 1.5 && p.z < 2.5)) k = 'lens';
     else if (p.y >= 3.2) k = 'top';
     else if (p.z <= -1.9 && p.y < 2.2) k = 'screen';
     parts[k].add(o);
@@ -96,6 +97,9 @@ function init() {
   add(new RoundedBoxGeometry(2.16, 0.5, 2.36, 2, 0.15), M.gold, -4.6, 1.2, 0.7, parts.battery);
   add(new RoundedBoxGeometry(0.9, 0.35, 0.9, 2, 0.1), M.metal, -4.6, 2.05, 0.7, parts.battery);
   Object.values(parts).forEach(g => { mergeStatic(g); model.add(g); });
+  // زوايا كل قطعة، نحسب منها الإطار عشان ما ينقص شيء وهي مفككة
+  model.updateMatrixWorld(true);
+  const CORN = {}; for (const k in parts) { const b = new THREE.Box3().setFromObject(parts[k]), c = CORN[k] = []; for (let i = 0; i < 8; i++) c.push(model.worldToLocal(new THREE.Vector3(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z))); }
   const PART_C = { lens: [LX, LY, 2.4 + FRONT * 0.55], sensor: [LX, LY, 1.2], top: [0.9, 4.4, 0], screen: [1.3, -0.6, -2.2], card: [4.2, -1.3, -0.3], battery: [-4.6, -0.6, 0.7] };
 
   // توسيط المجسم حول مركزه
@@ -210,9 +214,17 @@ function init() {
     pivot.rotation.z = 0;
     pivot.updateMatrixWorld(true);
     const tanH = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
-    const bw = lerp(18, portrait ? 24 : 31, a), bh = lerp(15, portrait ? 33 : 20, a);
-    const d = Math.max(bw / (2 * tanH * cam.aspect), bh / (2 * tanH)) * 1.08;
-    cam.position.set(0, 0.6, d); cam.lookAt(0, 0.2, 0);
+    const mx = tanH * cam.aspect * (portrait ? 0.93 : lerp(0.8, 0.7, a)), my = tanH * lerp(0.8, portrait ? 0.9 : 0.93, a), pts = [];
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    for (const k in CORN) for (const c of CORN[k]) { const v = c.clone().applyMatrix4(parts[k].matrixWorld); pts.push(v); if (v.x < x0) x0 = v.x; if (v.x > x1) x1 = v.x; if (v.y < y0) y0 = v.y; if (v.y > y1) y1 = v.y; }
+    let cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, d = 0;
+    for (let n = 0; n < 4; n++) {   // نوازن المركز مع المنظور ثم نأخذ المسافة اللي تكفي كل القطع
+      d = 0; for (const v of pts) d = Math.max(d, v.z + Math.abs(v.x - cx) / mx, v.z + Math.abs(v.y - cy) / my);
+      let l = 1e9, r = -1e9, b = 1e9, t = -1e9; for (const v of pts) { const q = d - v.z, X = (v.x - cx) / q, Y = (v.y - cy) / q; if (X < l) l = X; if (X > r) r = X; if (Y < b) b = Y; if (Y > t) t = Y; }
+      cx += (l + r) / 2 * d; cy += (b + t) / 2 * d;
+    }
+    d = 0; for (const v of pts) d = Math.max(d, v.z + Math.abs(v.x - cx) / mx, v.z + Math.abs(v.y - cy) / my);
+    cam.position.set(cx, cy, d); cam.lookAt(cx, cy, 0);
     renderer.render(scene, cam);
     // تسميات القطع: تتبع كل قطعة على الشاشة، والنشطة تتغير مع التمرير
     const act = a > 0.85 ? Math.min(4, Math.floor(cl((p - 0.36) / 0.48) * 5)) : -1;
@@ -495,6 +507,10 @@ const aperture = (g, cx, cy, s, col) => {
   /* ---------- قاعدة التركيب ---------- */
   const LX = .9, LY = -.25;
   add(ring(3.62, 3.5, 0, .55, .14), M.shell, LX, LY, 1.62); add(ring(3.2, 3.2, 0, .36, .05), M.metal, LX, LY, 2.06);
+  const hole = new THREE.Mesh(new THREE.CircleGeometry(2.75, 72), M.dark); hole.position.set(LX, LY, 1.935); hole.userData.k = 'body'; model.add(hole);
+  const mr = add(ring(3.15, 3.15, 0, .1, .03), M.metal, LX, LY, 1.86); mr.userData.k = 'body';
+  add(new THREE.RingGeometry(2.7, 3.12, 72), M.metal, LX, LY, 1.95).userData.k = 'body';
+  for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + .78; add(cylZ(.09, .09, .03, 16), M.dark, LX + Math.cos(a) * 2.92, LY + Math.sin(a) * 2.92, 1.96).userData.k = 'body'; }
   const rb = ring(.42, .4, 0, .5, .08, 40); add(rb, M.steel, 4.75, -1.75, 1.85);
   add(cylZ(.1, .1, .04, 20), M.gold, LX - 2.4, LY + 2.55, 2.18);
 
