@@ -53,3 +53,6 @@ html{background:#0f0b22!important}
 .osx::after{background:none!important}
 .tpx::after{background:radial-gradient(120% 90% at 50% 50%,transparent 60%,rgba(8,5,20,.5) 100%)!important}
 .tabs,.tab-w,.wtabs{background:rgba(15,11,34,.88)!important}
+/* حلقة OSMAN / WORK: ذهبي لامع مثل العدسة الثلاثية */
+.osx-wm,.osx-ln{--ac:242,180,90;--al:255,236,190;--ad:138,90,28}
+.osx-ln i{background:radial-gradient(circle,#050506 0 33%,#1a130a 34% 39%,transparent 40%),conic-gradient(from 210deg,#8a5a1c,#f2b45a 9%,#fff6dc 16%,#f2b45a 24%,#a86c22 36%,#ffe2a8 47%,#c98a35 57%,#7a4d16 68%,#f6d38a 80%,#fffaf0 86%,#d99a3e 93%,#8a5a1c)!important;box-shadow:inset 0 0 .05em .012em rgba(255,246,220,.85),0 .05em .22em rgba(0,0,0,.55)!important}
