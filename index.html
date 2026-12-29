@@ -2,7 +2,7 @@
 <html data-ac="gold" lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://*.clarity.ms; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co https://formspree.io https://script.google.com; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://*.clarity.ms; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' blob: https://d2ol7oe51mr4n9.cloudfront.net; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co https://formspree.io https://script.google.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>إسماعيل عثمان | مصور ومسوق ومصمم ومطوّر مواقع في السعودية</title>
@@ -1054,8 +1054,54 @@ img,video,canvas{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:non
 <ul class="osx-r"><li style="--d:1"><a href="/restaurant-photography/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.6-2h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.4"/></svg><b data-en="Professional photography">تصوير احترافي</b></a></li><li style="--d:2"><a href="/logo-design/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5zM2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg><b data-en="Creative design">تصميم إبداعي</b></a></li><li class="dv" style="--d:3"><a href="/web-development/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg><b data-en="Web development">تطوير مواقع</b></a></li><li style="--d:4"><a href="/ad-campaigns/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg><b data-en="Digital marketing">تسويق رقمي</b></a></li></ul>
 <p class="osx-l" data-en-h="From the first shot&lt;b&gt; to the first order.&lt;/b&gt;">من أول لقطة،<b> إلى أول طلب.</b></p>
 <div class="osx-c"><a class="osx-b1" href="/work/" data-en="See my work">شاهد أعمالي</a><a class="osx-b2" href="/consultation/" data-en="Free consultation">استشارة مجانية</a></div>
-<a class="osx-dn" href="#hero"><i></i><span data-en="Scroll">انزل</span></a>
+<a class="osx-dn" href="#film"><i></i><span data-en="Scroll">انزل</span></a>
 </section>
+<style id="filmCss">
+.flm{position:relative;z-index:6;min-height:100svh;display:grid;place-items:center;padding:5.4rem .9rem 2.8rem}
+.flm-in{display:grid;gap:1.1rem;justify-items:center;width:100%;max-width:72rem}
+.flm-v{position:relative;width:min(100%,calc((100svh - 9rem)*.5625));aspect-ratio:9/16;border-radius:1.7rem;background:#0b0819 center/cover;box-shadow:0 0 0 1px rgba(242,180,90,.55),0 40px 90px -35px rgba(0,0,0,.95),0 0 90px -20px rgba(242,180,90,.4)}
+.flm-v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;cursor:pointer;border-radius:inherit}
+.flm-s{position:absolute;left:50%;bottom:-1.6rem;transform:translateX(-50%);z-index:4;display:inline-flex;align-items:center;gap:.6rem;min-height:3.1rem;padding:.6rem 1.35rem;border:0;border-radius:99px;font:800 1rem thmanyahsans,sans-serif;white-space:nowrap;color:#160f05;background:linear-gradient(135deg,#ffe2a8,#f2b45a 55%,#d6912f);box-shadow:0 14px 40px -10px rgba(242,180,90,.95),0 0 0 6px rgba(242,180,90,.18);cursor:pointer;animation:flmP 2.2s ease-in-out infinite}
+.flm-s svg{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@keyframes flmP{50%{box-shadow:0 14px 40px -10px rgba(242,180,90,.95),0 0 0 13px rgba(242,180,90,0)}}
+.flm-v.on .flm-s{left:auto;right:.9rem;bottom:.9rem;transform:none;min-height:2.75rem;width:2.75rem;padding:0;justify-content:center;background:rgba(10,8,22,.72);color:#ffe2a8;box-shadow:inset 0 0 0 1px rgba(242,180,90,.5);animation:none}
+.flm-v.on .flm-s span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.flm-p{position:absolute;border-radius:9px;overflow:hidden;inset:auto 1.7rem 0;height:4px;background:rgba(255,255,255,.14);z-index:2}
+.flm-p i{display:block;height:100%;width:100%;transform-origin:right;transform:scaleX(0);background:linear-gradient(270deg,#ffe2a8,#f2b45a)}
+.flm-b{position:absolute;inset:0;margin:auto;z-index:2;width:4.6rem;height:4.6rem;border-radius:50%;border:0;display:none;place-items:center;color:#160f05;background:linear-gradient(135deg,#ffe2a8,#f2b45a 55%,#d6912f);box-shadow:0 18px 50px -10px rgba(0,0,0,.8);cursor:pointer}
+.flm-b svg{width:1.9rem;height:1.9rem;fill:currentColor}
+.flm-v.ps .flm-b{display:grid}
+.flm-t{display:none}
+@media(prefers-reduced-motion:reduce){.flm-s{animation:none}}
+@media(min-width:900px){.flm{padding:6.5rem 2rem 3rem}.flm-in{grid-template-columns:1.1fr auto;gap:5rem;align-items:center}.flm-v{width:min(26rem,calc((100svh - 9.5rem)*.5625))}.flm-t{display:block;justify-self:end;max-width:31rem}.flm-t h2{font:900 clamp(2.4rem,4.2vw,3.7rem)/1.35 thmanyahsans,sans-serif}.flm-t h2 b{color:#f2b45a}.flm-t p{color:#c9cdd8;font-size:1.15rem;line-height:2;margin:1rem 0 1.8rem}.flm-t div{display:flex;gap:.8rem;flex-wrap:wrap}.flm-t a{display:inline-flex;align-items:center;min-height:3.3rem;padding:0 1.7rem;border-radius:99px;font:800 1rem thmanyahsans,sans-serif;text-decoration:none}.flm-t .g{background:linear-gradient(135deg,#ffe2a8,#f2b45a 55%,#d6912f);color:#160f05}}
+</style>
+<section id="film" class="flm" aria-label="فيديو تعريفي عن إسماعيل عثمان">
+<div class="flm-in">
+<div class="flm-t"><h2 data-en-h="Meet me in &lt;b&gt;55 seconds&lt;/b&gt;">تعرّف عليّ في <b>55 ثانية</b></h2><p data-en="Who I am, what I do for your business, and how this website was built.">من أنا، ووش أقدّم لنشاطك، وكيف انبنى هذا الموقع.</p><div><a class="g" href="/work/" data-en="See my work">شاهد أعمالي</a><a class="btn" href="/consultation/" data-en="Free consultation">استشارة مجانية</a></div></div>
+<div class="flm-v" id="flmV" style="background-image:url(/assets/img/intro-poster.webp)"><video id="flm" muted playsinline preload="none" aria-label="فيديو تعريفي: إسماعيل عثمان وخدماته"></video><button type="button" class="flm-b" id="flmB" aria-label="تشغيل الفيديو"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><button type="button" class="flm-s" id="flmS"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="flW" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="flX" d="m16 9 5 6M21 9l-5 6" style="display:none"/></svg><span data-en="Turn on sound">شغّل الصوت</span></button><div class="flm-p" aria-hidden="true"><i></i></div></div>
+</div>
+</section>
+<script>(function(){
+var v=document.getElementById('flm'),b=document.getElementById('flmV'),s=document.getElementById('flmS'),pb=document.getElementById('flmB'),bar=b.querySelector('.flm-p i'),U='https://d2ol7oe51mr4n9.cloudfront.net/user_3NSJjMslgHoF6YWHks4BiZX1d0p/56c1fa72-0c1f-45d0-af81-4147a85fab63.mp4';
+var c=navigator.connection||{},lite=c.saveData||/(^|-)2g/.test(c.effectiveType||'')||matchMedia('(prefers-reduced-motion:reduce)').matches,held=false,snd=false,seen=false;
+function load(){if(!v.src)v.src=U}
+function ui(){var on=!v.muted;b.classList.toggle('on',snd);s.querySelector('.flW').style.display=on||!snd?'':'none';s.querySelector('.flX').style.display=on||!snd?'none':'';s.setAttribute('aria-label',on?'كتم الصوت':'شغّل الصوت')}
+/* المتصفح يمنع الصوت قبل لمسة من الزائر: نجرّب بالصوت، وإذا رفض نكمل صامت مع زر واضح */
+function play(){load();var p=v.play();if(p)p.catch(function(e){if(e&&e.name==='AbortError')return;if(!v.muted){v.muted=true;snd=false;ui();var q=v.play();if(q)q.catch(function(){b.classList.add('ps')})}else b.classList.add('ps')})}
+v.addEventListener('play',function(){b.classList.remove('ps')});
+v.addEventListener('timeupdate',function(){if(v.duration)bar.style.transform='scaleX('+v.currentTime/v.duration+')'});
+v.addEventListener('ended',function(){if(!snd){v.currentTime=0;play()}else{held=true;b.classList.add('ps')}});
+s.addEventListener('click',function(){load();if(!snd){snd=true;v.muted=false;v.currentTime=0;held=false;play()}else{v.muted=!v.muted}ui()});
+function tog(){if(v.paused){held=false;if(v.ended)v.currentTime=0;play()}else{held=true;v.pause();b.classList.add('ps')}}
+v.addEventListener('click',tog);pb.addEventListener('click',tog);
+if(lite){held=true;b.classList.add('ps')}
+if('IntersectionObserver' in window){
+new IntersectionObserver(function(e,o){if(e[0].isIntersecting&&!lite){v.preload='auto';load();o.disconnect()}},{rootMargin:'40% 0px'}).observe(b);
+new IntersectionObserver(function(e){var r=e[e.length-1].intersectionRatio;if(r>=.5){if(!held){if(!seen){seen=true;var a=navigator.userActivation;if(a&&a.hasBeenActive){v.muted=false;snd=true;ui()}}if(v.paused)play()}}else if(r<.25&&!v.paused)v.pause()},{threshold:[0,.25,.5,.75]}).observe(b)}
+document.addEventListener('visibilitychange',function(){if(document.hidden&&!v.paused)v.pause();else if(!document.hidden&&seen&&!held){var r=b.getBoundingClientRect();if(r.top<innerHeight*.5&&r.bottom>innerHeight*.5)play()}});
+ui()})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "@id": "https://ismueilosman.com/#intro-film", "name": "إسماعيل عثمان في 55 ثانية: تصوير ومونتاج وتصميم وتسويق وتطوير مواقع", "description": "فيديو موشن جرافيك يعرّف بإسماعيل عثمان وخدماته: التصوير، والمونتاج والموشن، والتصميم، والتسويق الرقمي، وتطوير المواقع والمنصات، من مكة المكرمة إلى كل مدن المملكة.", "thumbnailUrl": "https://ismueilosman.com/assets/img/intro-poster.webp", "contentUrl": "https://d2ol7oe51mr4n9.cloudfront.net/user_3NSJjMslgHoF6YWHks4BiZX1d0p/56c1fa72-0c1f-45d0-af81-4147a85fab63.mp4", "uploadDate": "2026-12-29T20:45:00+03:00", "duration": "PT55S", "inLanguage": "ar", "about": {"@id": "https://ismueilosman.com/#person"}}</script>
+
 <section id="hero" class="hx" aria-labelledby="hxH">
   <img class="hx-bg" id="hxBg" src="assets/img/hero-1600.webp" srcset="assets/img/hero-800.webp 800w, assets/img/hero-1600.webp 1600w" sizes="100vw" width="1600" height="2842" loading="lazy" decoding="async" alt="">
   <video class="hx-vid" id="hxVid" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
