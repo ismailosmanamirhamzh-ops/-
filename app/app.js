@@ -29,7 +29,7 @@
   ];
   var st = document.createElement('style');
   st.textContent = '.tbar{position:fixed;left:0;right:0;bottom:0;z-index:8000;display:grid;grid-template-columns:repeat(4,1fr);align-items:end;padding:.4rem .35rem calc(.45rem + env(safe-area-inset-bottom,0px));background:rgba(10,11,16,.92);-webkit-backdrop-filter:saturate(1.4) blur(18px);backdrop-filter:saturate(1.4) blur(18px);border-top:1px solid rgba(255,255,255,.07);box-shadow:0 -10px 30px rgba(0,0,0,.35)}'
-    + '.tbar a{position:relative;display:flex;flex-direction:column;align-items:center;gap:.22rem;text-decoration:none;color:#8a90a0;font:700 .66rem/1 Tajawal,system-ui,sans-serif;letter-spacing:.1px;padding:.35rem 0 .15rem;-webkit-tap-highlight-color:transparent;transition:color .2s}'
+    + '.tbar a{position:relative;display:flex;flex-direction:column;align-items:center;gap:.22rem;text-decoration:none;color:#8a90a0;font:700 .66rem/1 thmanyahsans,system-ui,sans-serif;letter-spacing:.1px;padding:.35rem 0 .15rem;-webkit-tap-highlight-color:transparent;transition:color .2s}'
     + '.tbar a svg{width:1.42rem;height:1.42rem;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s cubic-bezier(.2,1.4,.4,1)}'
     + '.tbar a:active svg{transform:scale(.88)}'
     + '.tbar a.on{color:#ffd58a}.tbar a.on svg{stroke-width:2}'
@@ -40,7 +40,7 @@
     + '.tbar a.mid:active .c{transform:scale(.92)}'
     + '.tbar a .bd{position:absolute;top:.05rem;left:50%;margin-left:.35rem;min-width:1.05rem;height:1.05rem;padding:0 .25rem;border-radius:999px;background:#f2b45a;color:#160f05;font:800 .62rem/1.05rem system-ui,sans-serif;text-align:center;box-shadow:0 0 0 2px #0a0b10}'
     + 'body{padding-bottom:calc(4.8rem + env(safe-area-inset-bottom,0px))}'
-    + '.appx{position:fixed;left:50%;bottom:calc(5.2rem + env(safe-area-inset-bottom,0px));z-index:8500;display:flex;align-items:center;gap:.55rem;transform:translate(-50%,40px);opacity:0;pointer-events:none;transition:transform .5s cubic-bezier(.2,1.2,.3,1),opacity .3s;background:rgba(10,11,16,.95);border:1px solid rgba(242,180,90,.5);border-radius:999px;padding:.4rem .45rem .4rem .9rem;box-shadow:0 10px 30px rgba(0,0,0,.45);font:700 .88rem Tajawal,system-ui,sans-serif;color:#eceef4;white-space:nowrap}.appx.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}.appx img{width:28px;height:28px;border-radius:8px}.appx b{background:#f2b45a;color:#111;border-radius:999px;padding:.45rem .9rem;cursor:pointer;font-weight:800}.appx i{font-style:normal;cursor:pointer;opacity:.6;padding:0 .35rem;font-size:1.1rem}.appsh{position:fixed;inset:0;z-index:9001;background:rgba(0,0,0,.55);display:grid;align-items:end}.appsh>div{background:#10121a;border-top:1px solid rgba(242,180,90,.35);border-radius:22px 22px 0 0;padding:1.4rem 1.3rem calc(1.4rem + env(safe-area-inset-bottom,0px));color:#eceef4;font:500 1rem/1.9 Tajawal,system-ui,sans-serif}.appsh h3{font:900 1.2rem Cairo,system-ui,sans-serif;margin:0 0 .6rem}.appsh ol{margin:0 0 1rem;padding-inline-start:1.2rem}.appsh button{width:100%;background:#f2b45a;color:#111;border:0;border-radius:999px;padding:.8rem;font:800 1rem Tajawal,system-ui,sans-serif}';
+    + '.appx{position:fixed;left:50%;bottom:calc(5.2rem + env(safe-area-inset-bottom,0px));z-index:8500;display:flex;align-items:center;gap:.55rem;transform:translate(-50%,40px);opacity:0;pointer-events:none;transition:transform .5s cubic-bezier(.2,1.2,.3,1),opacity .3s;background:rgba(10,11,16,.95);border:1px solid rgba(242,180,90,.5);border-radius:999px;padding:.4rem .45rem .4rem .9rem;box-shadow:0 10px 30px rgba(0,0,0,.45);font:700 .88rem thmanyahsans,system-ui,sans-serif;color:#eceef4;white-space:nowrap}.appx.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}.appx img{width:28px;height:28px;border-radius:8px}.appx b{background:#f2b45a;color:#111;border-radius:999px;padding:.45rem .9rem;cursor:pointer;font-weight:800}.appx i{font-style:normal;cursor:pointer;opacity:.6;padding:0 .35rem;font-size:1.1rem}.appsh{position:fixed;inset:0;z-index:9001;background:rgba(0,0,0,.55);display:grid;align-items:end}.appsh>div{background:#10121a;border-top:1px solid rgba(242,180,90,.35);border-radius:22px 22px 0 0;padding:1.4rem 1.3rem calc(1.4rem + env(safe-area-inset-bottom,0px));color:#eceef4;font:500 1rem/1.9 thmanyahsans,system-ui,sans-serif}.appsh h3{font:900 1.2rem thmanyahsans,system-ui,sans-serif;margin:0 0 .6rem}.appsh ol{margin:0 0 1rem;padding-inline-start:1.2rem}.appsh button{width:100%;background:#f2b45a;color:#111;border:0;border-radius:999px;padding:.8rem;font:800 1rem thmanyahsans,system-ui,sans-serif}';
   document.head.appendChild(st);
   var nav = document.createElement('nav'); nav.className = 'tbar'; nav.setAttribute('aria-label', en ? 'App navigation' : 'تنقل التطبيق');
   items.forEach(function (it) {
@@ -117,7 +117,7 @@
   function toast(t) {
     var d = document.createElement('div');
     d.setAttribute('role', 'status');
-    d.style.cssText = 'position:fixed;top:calc(.8rem + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:9000;max-width:92vw;background:#14161f;color:#eceef4;border:1px solid rgba(242,180,90,.5);border-radius:14px;padding:.8rem 1rem;font:700 .92rem Tajawal,sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.5);cursor:pointer;text-align:center';
+    d.style.cssText = 'position:fixed;top:calc(.8rem + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:9000;max-width:92vw;background:#14161f;color:#eceef4;border:1px solid rgba(242,180,90,.5);border-radius:14px;padding:.8rem 1rem;font:700 .92rem thmanyahsans,sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.5);cursor:pointer;text-align:center';
     d.textContent = t; d.addEventListener('click', function () { location.href = '/app/order/#my'; });
     document.body.appendChild(d); setTimeout(function () { d.remove(); }, 7000);
   }
@@ -172,7 +172,7 @@
     var en = document.documentElement.lang === 'en';
     var p = document.createElement('p');
     p.className = 'devc';
-    p.style.cssText = 'text-align:center;font:600 .78rem Tajawal,sans-serif;color:#7d8292;margin:1.6rem auto 0;padding:0 1rem 1rem;max-width:44rem';
+    p.style.cssText = 'text-align:center;font:600 .78rem thmanyahsans,sans-serif;color:#7d8292;margin:1.6rem auto 0;padding:0 1rem 1rem;max-width:44rem';
     p.innerHTML = (en ? 'Designed &amp; developed by ' : 'تصميم وتطوير ') + '<b style="color:#f2b45a;font-weight:800">' + (en ? 'Ismueil Osman' : 'إسماعيل عثمان') + '</b> © ' + new Date().getFullYear();
     var m = document.querySelector('main') || document.body;
     m.appendChild(p);
@@ -203,12 +203,12 @@
     var m = me(); if (m.phone && /^05\d{8}$/.test(m.phone)) return doShare(m.phone);
     var d = document.createElement('div');
     d.style.cssText = 'position:fixed;inset:0;z-index:9600;background:rgba(0,0,0,.65);display:flex;align-items:flex-end;justify-content:center';
-    d.innerHTML = '<div style="width:100%;max-width:30rem;background:#0e1017;border:1px solid rgba(255,255,255,.1);border-radius:24px 24px 0 0;padding:1.3rem 1.2rem calc(1.4rem + env(safe-area-inset-bottom,0px));color:#eceef4;font-family:Tajawal,sans-serif" dir="' + (en() ? 'ltr' : 'rtl') + '">' +
-      '<h3 style="font:900 1.15rem Cairo,sans-serif;margin-bottom:.4rem">' + (en() ? '🎁 Your share link' : '🎁 رابط المشاركة حقك') + '</h3>' +
+    d.innerHTML = '<div style="width:100%;max-width:30rem;background:#0e1017;border:1px solid rgba(255,255,255,.1);border-radius:24px 24px 0 0;padding:1.3rem 1.2rem calc(1.4rem + env(safe-area-inset-bottom,0px));color:#eceef4;font-family:thmanyahsans,sans-serif" dir="' + (en() ? 'ltr' : 'rtl') + '">' +
+      '<h3 style="font:900 1.15rem thmanyahsans,sans-serif;margin-bottom:.4rem">' + (en() ? '🎁 Your share link' : '🎁 رابط المشاركة حقك') + '</h3>' +
       '<p style="color:#a9afbf;font-size:.9rem;margin-bottom:1rem">' + (en() ? 'Enter your mobile once so your friends\' orders are counted for you.' : 'اكتب جوالك مرة وحدة، عشان طلبات أصدقائك تنحسب لك وتاخذ خصم 30%.') + '</p>' +
-      '<input id="shPh" type="tel" inputmode="tel" placeholder="05xxxxxxxx" maxlength="16" style="width:100%;background:#0b0c12;border:1px solid rgba(255,255,255,.12);border-radius:14px;color:#eceef4;font:500 1rem Tajawal,sans-serif;padding:.85rem 1rem;direction:ltr;text-align:right;margin-bottom:.4rem">' +
+      '<input id="shPh" type="tel" inputmode="tel" placeholder="05xxxxxxxx" maxlength="16" style="width:100%;background:#0b0c12;border:1px solid rgba(255,255,255,.12);border-radius:14px;color:#eceef4;font:500 1rem thmanyahsans,sans-serif;padding:.85rem 1rem;direction:ltr;text-align:right;margin-bottom:.4rem">' +
       '<small id="shEr" style="display:block;color:#ff8a8f;font-size:.8rem;min-height:1.1em;margin-bottom:.6rem"></small>' +
-      '<button type="button" id="shGo" style="width:100%;border:0;border-radius:999px;background:#f2b45a;color:#111;font:800 1rem Tajawal,sans-serif;padding:.95rem;cursor:pointer">' + (en() ? 'Share now' : 'شارك الحين') + '</button></div>';
+      '<button type="button" id="shGo" style="width:100%;border:0;border-radius:999px;background:#f2b45a;color:#111;font:800 1rem thmanyahsans,sans-serif;padding:.95rem;cursor:pointer">' + (en() ? 'Share now' : 'شارك الحين') + '</button></div>';
     document.body.appendChild(d);
     d.addEventListener('click', function (e) { if (e.target === d) d.remove(); });
     d.querySelector('#shGo').addEventListener('click', function () {
@@ -224,8 +224,8 @@
     var mn = document.querySelector('main');
     if (!mn || !/^\/app\/(store\/|order\/)?$/.test(location.pathname)) return;
     var b = document.createElement('div'); b.className = 'rwd';
-    b.style.cssText = 'display:flex;align-items:center;gap:.7rem;background:linear-gradient(120deg,rgba(126,226,168,.16),rgba(126,226,168,.04));border:1px solid rgba(126,226,168,.45);border-radius:16px;padding:.8rem 1rem;margin:.6rem 0 1rem;font:700 .9rem Tajawal,sans-serif;color:#eceef4';
-    b.innerHTML = '<span style="font-size:1.5rem">🎉</span><span style="flex:1">' + (en() ? 'A friend ordered through you! Your reward: 30% off (up to 300 SAR) with code ' : 'أحد طلب عن طريقك! مكافأتك خصم 30% (حتى 300 ريال) بالكود ') + '<b style="color:#7ee2a8;font-family:ui-monospace,monospace;letter-spacing:.05em">' + code + '</b></span>';
+    b.style.cssText = 'display:flex;align-items:center;gap:.7rem;background:linear-gradient(120deg,rgba(126,226,168,.16),rgba(126,226,168,.04));border:1px solid rgba(126,226,168,.45);border-radius:16px;padding:.8rem 1rem;margin:.6rem 0 1rem;font:700 .9rem thmanyahsans,sans-serif;color:#eceef4';
+    b.innerHTML = '<span style="font-size:1.5rem">🎉</span><span style="flex:1">' + (en() ? 'A friend ordered through you! Your reward: 30% off (up to 300 SAR) with code ' : 'أحد طلب عن طريقك! مكافأتك خصم 30% (حتى 300 ريال) بالكود ') + '<b style="color:#7ee2a8;font-family:thmanyahsans,sans-serif;letter-spacing:.05em">' + code + '</b></span>';
     mn.insertBefore(b, mn.firstChild);
   }
   addEventListener('load', function () {

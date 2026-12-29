@@ -36,7 +36,7 @@ h1.split-on .w{opacity:1;transform:none;filter:none}
 /* 03 تصوير: عدسة الكاميرا + فلاش */
 .sig-vf::before,.sig-vf::after{content:"";position:absolute;inset:1.1rem;border:1.5px solid transparent;border-image:linear-gradient(#f2b45a,#f2b45a) 1;-webkit-mask:linear-gradient(#000,#000) top left/22% 22% no-repeat,linear-gradient(#000,#000) top right/22% 22% no-repeat,linear-gradient(#000,#000) bottom left/22% 22% no-repeat,linear-gradient(#000,#000) bottom right/22% 22% no-repeat;mask:linear-gradient(#000,#000) top left/22% 22% no-repeat,linear-gradient(#000,#000) top right/22% 22% no-repeat,linear-gradient(#000,#000) bottom left/22% 22% no-repeat,linear-gradient(#000,#000) bottom right/22% 22% no-repeat;opacity:.85}
 .sig-vf::after{inset:auto;left:50%;top:50%;width:2.2rem;height:2.2rem;margin:-1.1rem;border:1.5px solid rgba(242,180,90,.8);border-radius:50%;-webkit-mask:none;mask:none;border-image:none;transition:transform .6s}
-.sig-vf .rec{position:absolute;top:1.6rem;inset-inline-start:1.9rem;font:700 .68rem ui-monospace,Menlo,monospace;letter-spacing:.2em;color:#fff;display:flex;align-items:center;gap:.4rem;direction:ltr}
+.sig-vf .rec{position:absolute;top:1.6rem;inset-inline-start:1.9rem;font:700 .68rem thmanyahsans,sans-serif;letter-spacing:.2em;color:#fff;display:flex;align-items:center;gap:.4rem;direction:ltr}
 .sig-vf .rec::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:#ff3b30;animation:blink 1.2s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .sig-vf .fl{position:absolute;inset:0;background:#fff;opacity:0}
