@@ -32,7 +32,7 @@ a.btn.b1[href*="wa.me"],a.st[href*="wa.me"]{background:linear-gradient(100deg,#0
 .rel a:is([href*="web-development"],[href*="google-maps"]),.osx-r li:has(a:is([href*="web-development"],[href*="google-maps"])){--ac:52,206,168;--al:170,246,206}
 .osx-r li{background:linear-gradient(120deg,rgba(var(--ac),.42),rgba(var(--al),.14))!important;border-color:rgba(var(--ac),.65)!important;color:#fff!important}
 .osx-r li svg{color:rgb(var(--al))!important}
-.rel a{border-color:rgba(var(--ac),.4)!important}.rel a i{background:linear-gradient(135deg,rgba(var(--ac),.95),rgba(var(--ad),.95))!important;color:#fff!important}.rel a i svg{fill:#fff!important}
+.rel a{border-color:rgba(var(--ac),.4)!important}.rel a i{background:linear-gradient(135deg,rgb(var(--ac)),color-mix(in srgb,rgb(var(--ac)) 62%,#1a0f3a))!important;color:#fff!important}.rel a i svg{fill:#fff!important}
 /* الباقات والبطاقات: لون لكل وحدة */
 .pk>:nth-child(4n+1),.acc-g>:nth-child(6n+1){--ac:255,96,122;--al:255,186,146;--btn:linear-gradient(100deg,#d8245c,#d04a24)}
 .pk>:nth-child(4n+2),.acc-g>:nth-child(6n+2){--ac:104,158,255;--al:146,222,255;--btn:linear-gradient(100deg,#2c5ce4,#1a78bd)}
