@@ -54,7 +54,7 @@
       function(){chips([{t:T('أبي موقع أو منصة','I need a website or platform'),go:dev},{t:T('هل يناسب نشاطي؟','Is it right for my business?'),go:fit1},{t:T('كم التكلفة؟','How much does it cost?'),go:cost},{t:T('صفحات الخدمات','Service pages'),go:pages}])});
   }
   function pages(){
-    bot(T('اختر الخدمة وأوديك لصفحتها، فيها الباقات والأسعار والأسئلة:','Pick a service and I\'ll take you to its page with packages, prices and FAQs:'),function(){chips([
+    bot(T('اختر الخدمة وأوديك لصفحتها، فيها الأعمال والباقات والأسئلة:','Pick a service and I\'ll take you to its page with work, packages and FAQs:'),function(){chips([
       {t:T('تطوير المواقع والمنصات','Websites & platforms'),href:'/web-development/'},
       {t:T('تصميم شعار','Logo design'),href:'/logo-design/'},
       {t:T('خرائط Google','Google Maps'),href:'/google-maps/'},
@@ -84,7 +84,7 @@
   function rec(){
     var s=ans.s[2],g=ans.g[2],h=ans.h&&ans.h[2],r,link=null;
     if(g==='w'){r=T('<b>موقع أو منصة احترافية</b>: '+(s==='r'?'موقع للمطعم مع منيو إلكتروني وطلب مباشر':s==='p'?'متجر أو صفحة طلب بأسعار واضحة':s==='b'?'موقع رسمي للشركة يعرّف بخدماتها ويجيب عملاء':'موقع رسمي أو منصة تناسب شغلك')+'، بتصميم عربي فاخر وتهيئة لمحركات البحث.','<b>A professional website or platform</b>: '+(s==='r'?'a restaurant site with a digital menu and direct ordering':s==='p'?'a store or order page with clear prices':s==='b'?'an official company site that presents your services and brings clients':'an official site or platform that fits your work')+', with an elegant Arabic-first design built for search.');link={t:T('صفحة تطوير المواقع','Web development page'),href:'/web-development/'}}
-    else if(g==='i'){r=T('<b>هوية بصرية</b>: شعار وألوان وخطوط وبطاقة أعمال وقوالب سوشيال، تبدأ من 79 ريال في المتجر.','<b>Visual identity</b>: logo, colours, fonts, business card and social templates, from 79 SAR in the store.');link={t:T('صفحة تصميم الشعار','Logo design page'),href:'/logo-design/'}}
+    else if(g==='i'){r=T('<b>هوية بصرية</b>: شعار وألوان وخطوط وبطاقة أعمال وقوالب سوشيال، والسعر حسب مشروعك.','<b>Visual identity</b>: logo, colours, fonts, business card and social templates, quoted for your project.');link={t:T('صفحة تصميم الشعار','Logo design page'),href:'/logo-design/'}}
     else if(g==='v')r=T('<b>تغطية فعالية متكاملة</b>: تصوير فوتوغرافي وفيديو للحدث، مع مقطع ملخّص قصير جاهز للنشر على حساباتك.','<b>Full event coverage</b>: photo and video of the event, plus a short recap video ready to post.');
     else if(g==='l')r=T('<b>باقة إطلاق</b>: فيديو تشويقي قبل الافتتاح، وتصوير '+(s==='r'?'المنيو والأطباق':'المنتجات والمكان')+'، وتوثيق النشاط في خرائط Google، وحملة إعلانية تجيب أول العملاء.','<b>Launch package</b>: a teaser video before opening, a shoot of your '+(s==='r'?'menu and dishes':'products and space')+', a Google Maps listing, and an ad campaign to bring in the first customers.');
     else if(g==='s'&&h==='y'){r=T('<b>إدارة حملات إعلانية</b> على سناب وتيك توك وميتا وGoogle، مع متابعة الأرقام وتحسين الإعلانات لين ترتفع المبيعات.','<b>Ad campaign management</b> on Snapchat, TikTok, Meta and Google, tracking the numbers and optimising until sales rise.');link={t:T('صفحة الإعلانات','Ad campaigns page'),href:'/ad-campaigns/'}}
@@ -96,8 +96,8 @@
       function(){var c=[{t:T('أرسلها لإسماعيل على واتساب','Send to Ismueil on WhatsApp'),href:waLink(sum),wa:true}];if(link)c.push(link);c.push({t:T('ابدأ من جديد','Start over'),go:fit1},{t:T('القائمة الرئيسية','Main menu'),go:back,silent:true});chips(c)});
   }
   function cost(){
-    bot(T('عنده <b>متجر خدمات</b> بأسعار ثابتة تبدأ من 9 ريال: تصميم شعار من 79، وتوثيق خرائط Google من 29، وإدارة حسابات من 349 شهريًا.<br>أما المواقع والمنصات والتصوير الكبير، فيحدد السعر بعد ما يفهم مشروعك، والاستفسار بدون أي التزام.','He has a <b>services store</b> with fixed prices from 9 SAR: logo design from 79, Google Maps listing from 29, and social media management from 349 a month.<br>Websites, platforms and bigger shoots are quoted after he understands your project, with no commitment.'),
-      function(){chips([{t:T('افتح المتجر','Open the store'),href:'/app/store/'},{t:T('ساعدني أحدد احتياجي','Help me figure out what I need'),go:fit1},{t:T('اسأله عن السعر على واتساب','Ask him for a price on WhatsApp'),href:waLink(T('السلام عليكم إسماعيل، أبي أعرف تكلفة مشروع','Hi Ismueil, I\'d like a quote for a project')),wa:true}])});
+    bot(T('السعر يختلف حسب مشروعك وحجمه. كلّم إسماعيل على <b>واتساب</b> وقل له وش تحتاج، ويرسل لك عرض سعر واضح قبل ما تبدأون، والاستفسار بدون أي التزام.','The price depends on your project and its size. Message Ismueil on <b>WhatsApp</b> with what you need and he will send a clear quote before you start, with no commitment.'),
+      function(){chips([{t:T('ساعدني أحدد احتياجي','Help me figure out what I need'),go:fit1},{t:T('اسأله عن السعر على واتساب','Ask him for a price on WhatsApp'),href:waLink(T('السلام عليكم إسماعيل، أبي أعرف تكلفة مشروع','Hi Ismueil, I\'d like a quote for a project')),wa:true}])});
   }
   function work(){
     bot(T('في أعماله إعلانات مطاعم قصيرة، وتصوير قيادات شركات، وأعراس، وتصاميم وهويات، ومنصة إدارة تسويق، ومواقع رسمية. أوديك لها؟','His work includes short restaurant ads, executive portraits, weddings, designs and identities, a marketing management platform and official websites. Shall I take you there?'),
