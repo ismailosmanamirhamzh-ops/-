@@ -8,17 +8,29 @@
   // زيارات صاحب الموقع ما تنحسب: يفتح الموقع مرة بـ ?me=1 (ويرجعها بـ ?me=0)
   var me=(location.search.match(/[?&]me=([01])/)||[])[1];if(me)p(L,'io_me',me);
   var owner=g(L,'io_me')==='1',live=/(^|\.)ismueilosman\.com$/.test(location.hostname);
-  /* ---------- التتبّع: يتحمّل بعد الصفحة عشان السرعة، وبدون أي ميزات إعلانية ---------- */
+  // أرقام البيكسلات: اكتب الرقم بين العلامتين ويشتغل البيكسل لوحده
+  var PX={meta:'',tiktok:'',snap:''},ADS=!!(PX.meta||PX.tiktok||PX.snap);
+  /* ---------- التتبّع: ما يشتغل أي شي إلا بعد ما يوافق الزائر ---------- */
+  var ck=g(L,'io_ck'); // '1' موافق، '0' لا شكرًا
+  if(ck==='1'&&ADS&&g(L,'io_ckv')!=='2')ck=null; // نسأل من جديد إذا انضافت بيكسلات إعلانية
   window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
   // نرسل مسار الصفحة ووسوم الحملات فقط، بدون أي بيانات ثانية في الرابط
   function cleanUrl(){var q=[];location.search.slice(1).split('&').forEach(function(x){if(/^(utm_[a-z]+|gclid|gbraid|wbraid|ttclid|ScCid|fbclid|lang)=/.test(x))q.push(x)});return location.origin+path+(q.length?'?'+q.join('&'):'')}
-  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
   gtag('js',new Date());
   gtag('config',ID,{page_location:cleanUrl(),allow_google_signals:false,allow_ad_personalization_signals:false});
-  function load(){if(load.d||owner||!live)return;load.d=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s)}
-  function ready(){setTimeout(load,2000)}
+  function add(u){var x=document.createElement('script');x.async=true;x.src=u;document.head.appendChild(x)}
+  function load(){if(load.d||owner||!live||ck!=='1')return;load.d=1;
+    gtag('consent','update',{analytics_storage:'granted'});add('https://www.googletagmanager.com/gtag/js?id='+ID);
+    window.clarity=window.clarity||function(){(clarity.q=clarity.q||[]).push(arguments)};add('https://www.clarity.ms/tag/yzif7rcpw8');
+    if(PX.meta){var f=window.fbq=function(){f.callMethod?f.callMethod.apply(f,arguments):f.queue.push(arguments)};window._fbq=f;f.push=f;f.loaded=true;f.version='2.0';f.queue=[];add('https://connect.facebook.net/en_US/fbevents.js');fbq('set','autoConfig',false,PX.meta);fbq('init',PX.meta);fbq('track','PageView')}
+    if(PX.tiktok){var t=window.ttq=window.ttq||[];window.TiktokAnalyticsObject='ttq';t.methods=['page','track','identify','instances','debug','on','off','once','ready','alias','group','enableCookie','disableCookie','holdConsent','revokeConsent','grantConsent'];t.setAndDefer=function(o,m){o[m]=function(){o.push([m].concat([].slice.call(arguments)))}};t.methods.forEach(function(m){t.setAndDefer(t,m)});var u='https://analytics.tiktok.com/i18n/pixel/events.js';t._i={};t._i[PX.tiktok]=[];t._i[PX.tiktok]._u=u;t._t={};t._t[PX.tiktok]=+new Date;t._o={};t._o[PX.tiktok]={};add(u+'?sdkid='+PX.tiktok+'&lib=ttq');t.page()}
+    if(PX.snap){var n=window.snaptr=function(){n.handleRequest?n.handleRequest.apply(n,arguments):n.queue.push(arguments)};n.queue=[];add('https://sc-static.net/scevent.min.js');snaptr('init',PX.snap);snaptr('track','PAGE_VIEW')}}
+  function ready(){setTimeout(load,1500)}
   if(document.readyState==='complete')ready();else addEventListener('load',ready);
-  var track=window.ioTrack=function(n,o){if(owner)return;o=o||{};o.page_path=path;gtag('event',n,o)};
+  // نرسل للبيكسلات نوع الحدث فقط، بدون اسم ولا رقم
+  function px(n){if(!load.d)return;var e={generate_lead:['Lead','SubmitForm','SIGN_UP'],contact_whatsapp:['Contact','Contact','CUSTOM_EVENT_1']}[n];if(!e)return;if(window.fbq)fbq('track',e[0]);if(window.ttq)ttq.track(e[1]);if(window.snaptr)snaptr('track',e[2])}
+  var track=window.ioTrack=function(n,o){if(owner||ck==='0')return;px(n);o=o||{};o.page_path=path;gtag('event',n,o)};
   // الضغطات المهمة. روابط واتساب المعبأة ببيانات الزائر تنفتح بدون ما يشوفها التتبّع
   addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.href;
     if(/wa\.me\/|api\.whatsapp\.com/.test(h)){track('contact_whatsapp',{place:a.closest('.adv')?'advisor':a.closest('.ldx')?'lead_window':a.closest('footer')?'footer':'page'});
@@ -30,13 +42,28 @@
     else if(/ismueil-osman-profile/.test(h))track('profile_open');
   },true);
 
+  /* ---------- رسالة الموافقة ---------- */
+  var en=function(){return document.documentElement.lang==='en'},T=function(a,b){return en()?b:a},bar;
+  function ask(){if(bar)return;
+    var st=document.createElement('style');st.textContent='.ckb{position:fixed;z-index:70;inset-inline:.75rem;bottom:calc(.75rem + env(safe-area-inset-bottom,0px));padding:1.1rem 1.15rem;border-radius:22px;direction:rtl;text-align:right;font-family:thmanyahsans,system-ui,sans-serif;color:#fff;background:radial-gradient(120% 120% at 100% 0,rgba(242,180,90,.18),transparent 60%),#120d26;border:1px solid rgba(255,226,168,.28);box-shadow:0 20px 60px rgba(0,0,0,.55);transform:translateY(130%);transition:transform .5s cubic-bezier(.2,.9,.25,1)}.ckb.on{transform:none}.ckb[dir=ltr]{direction:ltr;text-align:left}.ckb p{margin:0 0 .9rem;font-size:1rem;line-height:1.7;color:#ece7f7}.ckb b{display:block;font-size:1.12rem;color:#fff}.ckb a{color:#ffd58c}.ckb div{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.ckb button{min-height:3rem;border-radius:99px;font:700 1.02rem thmanyahsans,system-ui,sans-serif;cursor:pointer;border:1px solid #f2b45a;background:#f2b45a;color:#1a1004}.ckb button[data-c="0"]{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}.ckb button:focus-visible,.ckb a:focus-visible{outline:3px solid #ffd58c;outline-offset:2px}@media(min-width:760px){.ckb{inset-inline:auto;left:1.25rem;bottom:1.25rem;width:25rem}}@media(prefers-reduced-motion:reduce){.ckb{transition:none}}';document.head.appendChild(st);
+    bar=document.createElement('section');draw();document.body.appendChild(bar);
+    bar.addEventListener('click',function(e){var b=e.target.closest('button');if(b)choose(b.getAttribute('data-c'))});
+    new MutationObserver(function(){if(bar)draw()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+    requestAnimationFrame(function(){requestAnimationFrame(function(){if(bar)bar.classList.add('on')})})}
+  function draw(){var on=bar.classList.contains('on');bar.className='ckb'+(on?' on':'');bar.dir=en()?'ltr':'rtl';bar.setAttribute('aria-label',T('ملفات الارتباط','Cookies'));
+    bar.innerHTML='<p><b>'+T('تسمح لي أحلّل زيارتك؟','May I analyse your visit?')+'</b>'+(ADS?T('نستخدم ملفات ارتباط عشان نعرف وش يفيدك في الموقع ونقيس إعلاناتنا.','We use cookies to learn what helps you here and to measure our ads.'):T('نستخدم ملفات ارتباط عشان نعرف وش يفيدك في الموقع ونحسّنه.','We use cookies to learn what helps you here and improve the site.'))+' <a href="/privacy/">'+T('التفاصيل','Details')+'</a></p><div><button type="button" data-c="1">'+T('أوافق','Accept')+'</button><button type="button" data-c="0">'+T('لا، شكرًا','No, thanks')+'</button></div>'}
+  function wipe(){document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(/^(_ga|_cl|_fbp|_fbc|_tt|_sc)/.test(n))['','; domain=.ismueilosman.com','; domain='+location.hostname].forEach(function(d){document.cookie=n+'=; path=/; max-age=0'+d})})}
+  function choose(v){var was=load.d;ck=v;p(L,'io_ck',v);p(L,'io_ckv',ADS?'2':'1');var b=bar;bar=null;if(b){b.classList.remove('on');setTimeout(function(){b.remove()},550)}
+    if(v==='1')load();else{wipe();if(was)location.reload()}}
+  [].forEach.call(document.querySelectorAll('[data-ck]'),function(b){b.addEventListener('click',ask)});
+  if(ck===null&&!owner){var w=function(){setTimeout(ask,1200)};if(document.readyState==='complete')w();else addEventListener('load',w)}
+
   /* ---------- النافذة ---------- */
   if(/^\/(consultation|privacy|press|app|preview)\b/.test(path)||owner)return;
   var DAY=864e5,last=+g(L,'io_ld')||0,sent=+g(L,'io_lds')||0,now=Date.now();
   if(now-last<14*DAY||now-sent<180*DAY)return;
   var WAIT=(location.search.match(/[?&]lead=now/)?0:40),sec=+g(S,'io_sec')||0,box;
-  var en=function(){return document.documentElement.lang==='en'},T=function(a,b){return en()?b:a};
-  function busy(){var v=document.getElementById('flm'),ad=document.getElementById('advPanel'),f=document.activeElement;
+  function busy(){if(bar&&sec<WAIT+40)return true;var v=document.getElementById('flm'),ad=document.getElementById('advPanel'),f=document.activeElement;
     return (v&&!v.paused&&!v.muted)||(ad&&!ad.hidden)||(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))||document.querySelector('dialog[open]')}
   var tm=setInterval(function(){if(document.hidden)return;sec++;p(S,'io_sec',sec);if(sec>=WAIT&&!busy()){clearInterval(tm);show()}},1000);
   var SV=[['تصوير','Photography'],['مونتاج وموشن','Editing & motion'],['تصميم وهوية','Design & identity'],['حملات إعلانية','Ad campaigns'],['تسويق وإدارة حسابات','Marketing & social'],['موقع أو متجر','Website or store'],['محتاج رأيك','Not sure yet']];
