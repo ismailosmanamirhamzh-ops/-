@@ -8,7 +8,7 @@
 <html data-ac="gold" lang="ar" dir="rtl" data-lx-rv=".why li,.card">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://*.clarity.ms; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co https://formspree.io https://script.google.com; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://*.clarity.ms https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co https://formspree.io https://script.google.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="author" content="إسماعيل عثمان">
 <meta name="copyright" content="© 2026 Ismueil Osman إسماعيل عثمان. All rights reserved.">
@@ -288,7 +288,7 @@ main section{scroll-margin-top:5rem}
     var g={name:name,phone:d['رقم الجوال'],activity:d['نوع النشاط'],service:d['الخدمة المطلوبة'],city:d['المدينة'],notes:d['التفاصيل'],page:location.href};
     post(GS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(g)},15000)
       .catch(function(){return post(EP,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)},40000)})
-      .then(function(){done()},function(){done(wa)})
+      .then(function(){done();window.ioTrack&&ioTrack('generate_lead',{form:'consultation'})},function(){done(wa)})
       .then(function(){clearTimeout(slow);b.disabled=false;b.textContent=T('اطلب استشارتك المجانية','Request my free consultation')});
   });
   var AC=null;
@@ -318,5 +318,6 @@ main section{scroll-margin-top:5rem}
 <!--LUXE:js--><script>(function(){if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{rootMargin:'0px 0px -6% 0px'});
 var sel=document.documentElement.getAttribute('data-lx-rv');if(!sel)return;[].forEach.call(document.querySelectorAll(sel),function(e,i){var r=e.getBoundingClientRect();if(r.top<innerHeight)return;e.classList.add('lx-rv');e.style.transitionDelay=(i%3)*90+'ms';io.observe(e)})})();</script><!--/LUXE:js-->
 <script src="/js/advisor.js?v=c1" defer></script>
+<script defer src="/js/visitor.js?v=1"></script>
 </body>
 </html>
