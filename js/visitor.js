@@ -12,6 +12,7 @@
   window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
   // نرسل مسار الصفحة ووسوم الحملات فقط، بدون أي بيانات ثانية في الرابط
   function cleanUrl(){var q=[];location.search.slice(1).split('&').forEach(function(x){if(/^(utm_[a-z]+|gclid|gbraid|wbraid|ttclid|ScCid|fbclid|lang)=/.test(x))q.push(x)});return location.origin+path+(q.length?'?'+q.join('&'):'')}
+  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
   gtag('js',new Date());
   gtag('config',ID,{page_location:cleanUrl(),allow_google_signals:false,allow_ad_personalization_signals:false});
   function load(){if(load.d||owner||!live)return;load.d=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s)}
