@@ -9,7 +9,7 @@
   var me=(location.search.match(/[?&]me=([01])/)||[])[1];if(me)p(L,'io_me',me);
   var owner=g(L,'io_me')==='1',live=/(^|\.)ismueilosman\.com$/.test(location.hostname);
   // أرقام البيكسلات: اكتب الرقم بين العلامتين ويشتغل البيكسل لوحده
-  var PX={meta:'',tiktok:'',snap:''},ADS=!!(PX.meta||PX.tiktok||PX.snap);
+  var PX={meta:'1014507171425474',tiktok:'',snap:''},ADS=!!(PX.meta||PX.tiktok||PX.snap);
   /* ---------- التتبّع: ما يشتغل أي شي إلا بعد ما يوافق الزائر ---------- */
   var ck=g(L,'io_ck'); // '1' موافق، '0' لا شكرًا
   if(ck==='1'&&ADS&&g(L,'io_ckv')!=='2')ck=null; // نسأل من جديد إذا انضافت بيكسلات إعلانية
